@@ -1,0 +1,129 @@
+import { LRUCache } from "lru-cache";
+
+import { QuotaExhaustedError } from "@/lib/sportsrc/errors";
+
+// Cache bersama untuk semua respons upstream (design.md §4.2):
+// - single-flight: permintaan bersamaan untuk kunci yang sama hanya memicu satu fetch
+// - stale-while-revalidate: data basi disajikan dulu, diperbarui di latar
+// - data basi disimpan sampai 24 jam sebagai cadangan saat kuota habis / upstream mati
+
+export type CacheEntry<T> = {
+  value: T;
+  /** epoch ms saat data diambil dari upstream */
+  storedAt: number;
+  /** epoch ms saat data dianggap basi */
+  freshUntil: number;
+};
+
+export interface CacheStore {
+  get<T>(key: string): Promise<CacheEntry<T> | undefined>;
+  set<T>(key: string, entry: CacheEntry<T>, retainSeconds: number): Promise<void>;
+  delete(key: string): Promise<void>;
+  clear(): Promise<void>;
+}
+
+export type CachedResult<T> = {
+  value: T;
+  stale: boolean;
+  /** ISO 8601 UTC */
+  cachedAt: string;
+};
+
+export type CachedOptions = {
+  /** false = jangan panggil upstream (rem kuota); sajikan cache apa adanya. */
+  allowFetch?: boolean;
+};
+
+type Ttl<T> = number | ((value: T) => number);
+
+const RETAIN_SECONDS = 24 * 60 * 60;
+
+export function createMemoryStore(max = 500): CacheStore {
+  const lru = new LRUCache<string, CacheEntry<unknown>>({ max });
+  return {
+    async get<T>(key: string) {
+      return lru.get(key) as CacheEntry<T> | undefined;
+    },
+    async set<T>(key: string, entry: CacheEntry<T>, retainSeconds: number) {
+      lru.set(key, entry as CacheEntry<unknown>, { ttl: retainSeconds * 1000 });
+    },
+    async delete(key: string) {
+      lru.delete(key);
+    },
+    async clear() {
+      lru.clear();
+    },
+  };
+}
+
+let store: CacheStore = createMemoryStore();
+let keyPrefix = "";
+const inFlight = new Map<string, Promise<CacheEntry<unknown>>>();
+
+/** Dipanggil sekali saat start (lib/server-init.ts) untuk memilih memori/Redis. */
+export function configureCache(options: { store?: CacheStore; prefix?: string }) {
+  if (options.store) store = options.store;
+  if (options.prefix !== undefined) keyPrefix = options.prefix;
+}
+
+export async function cached<T>(
+  key: string,
+  ttlSeconds: Ttl<T>,
+  fetcher: () => Promise<T>,
+  options: CachedOptions = {},
+): Promise<CachedResult<T>> {
+  const fullKey = keyPrefix + key;
+  const allowFetch = options.allowFetch ?? true;
+  const entry = await store.get<T>(fullKey);
+  const now = Date.now();
+
+  if (entry && entry.freshUntil > now) return toResult(entry, false);
+
+  if (entry) {
+    if (allowFetch) {
+      // Perbarui di latar; kegagalan diabaikan karena data lama masih bisa disajikan.
+      refresh(fullKey, ttlSeconds, fetcher).catch(() => undefined);
+    }
+    return toResult(entry, true);
+  }
+
+  if (!allowFetch) throw new QuotaExhaustedError("Kuota habis dan tidak ada data cache");
+
+  return toResult(await refresh(fullKey, ttlSeconds, fetcher), false);
+}
+
+function refresh<T>(fullKey: string, ttlSeconds: Ttl<T>, fetcher: () => Promise<T>) {
+  const running = inFlight.get(fullKey);
+  if (running) return running as Promise<CacheEntry<T>>;
+
+  const promise = (async () => {
+    try {
+      const value = await fetcher();
+      const storedAt = Date.now();
+      const ttl = typeof ttlSeconds === "function" ? ttlSeconds(value) : ttlSeconds;
+      const entry: CacheEntry<T> = {
+        value,
+        storedAt,
+        freshUntil: Number.isFinite(ttl) ? storedAt + ttl * 1000 : Number.MAX_SAFE_INTEGER,
+      };
+      await store.set(fullKey, entry, RETAIN_SECONDS);
+      return entry;
+    } finally {
+      inFlight.delete(fullKey);
+    }
+  })();
+
+  inFlight.set(fullKey, promise as Promise<CacheEntry<unknown>>);
+  return promise;
+}
+
+function toResult<T>(entry: CacheEntry<T>, stale: boolean): CachedResult<T> {
+  return { value: entry.value, stale, cachedAt: new Date(entry.storedAt).toISOString() };
+}
+
+/** Hanya untuk tes. */
+export async function resetCacheForTests() {
+  inFlight.clear();
+  store = createMemoryStore();
+  keyPrefix = "";
+}

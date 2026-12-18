@@ -1,0 +1,64 @@
+{
+  "success": true,
+  "filters": {
+    "sport": "football",
+    "status": "finished",
+    "date": "2026-12-09"
+  },
+  "total_leagues": 1,
+  "total_matches": 1,
+  "locked_leagues": 0,
+  "locked_matches": 0,
+  "data": [
+    {
+      "league": {
+        "name": "Championship",
+        "country": "England",
+        "flag": "https://img.sportsrc.org/v3/assets/dTpmbGFncy9nYi1lbmcuc3ZnOmMyNzE0MjIyMzA.svg",
+        "logo": "https://img.sportsrc.org/v3/assets/dTpmb290YmFsbC9sZWFndWVzLzQwLnBuZzozMDk5ZWNiYTRm.png",
+        "has_standings": true,
+        "has_odds": true
+      },
+      "matches": [
+        {
+          "id": "derby-bristol-city-ZjoxNTYzMzE5OjEyM2ZiMzE4MzM",
+          "title": "Derby vs Bristol City",
+          "timestamp": 1796785200000,
+          "status": "finished",
+          "status_detail": "Ended",
+          "round": "Regular Season - 20",
+          "has_stats": true,
+          "has_stream": true,
+          "has_highlights": false,
+          "teams": {
+            "home": {
+              "name": "Derby",
+              "code": "DER",
+              "color": "",
+              "badge": "https://img.sportsrc.org/v3/assets/dTpmb290YmFsbC90ZWFtcy82OS5wbmc6YWU0YmQyNGI3NQ.png"
+            },
+            "away": {
+              "name": "Bristol City",
+              "code": "BRI",
+              "color": "",
+              "badge": "https://img.sportsrc.org/v3/assets/dTpmb290YmFsbC90ZWFtcy81Ni5wbmc6ZGFmM2ZjYTgxZQ.png"
+            }
+          },
+          "score": {
+            "current": {
+              "home": 3,
+              "away": 2
+            },
+            "period_1": null,
+            "period_2": null,
+            "normal_time": {
+              "home": 3,
+              "away": 2
+            },
+            "display": "3 - 2"
+          }
+        }
+      ]
+    }
+  ]
+}

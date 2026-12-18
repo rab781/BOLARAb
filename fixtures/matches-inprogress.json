@@ -1,0 +1,144 @@
+{
+  "success": true,
+  "filters": {
+    "sport": "football",
+    "status": "inprogress",
+    "date": "2026-12-09"
+  },
+  "total_leagues": 2,
+  "total_matches": 3,
+  "locked_leagues": 1,
+  "locked_matches": 1,
+  "data": [
+    {
+      "league": {
+        "name": "UEFA Champions League",
+        "country": "World",
+        "flag": "https://img.sportsrc.org/v3/assets/dTpmbGFncy91bi5zdmc6MzhiYjgyN2E4MQ.svg",
+        "logo": "https://img.sportsrc.org/v3/assets/dTpmb290YmFsbC9sZWFndWVzLzIucG5nOmNkYWQ0ZDk1NDg.png",
+        "has_standings": true,
+        "has_odds": true
+      },
+      "matches": [
+        {
+          "id": "real-betis-como-ZjoxNjM1NjM3OmQyZDIwNTYwNGE",
+          "title": "Real Betis vs Como",
+          "timestamp": 1796819400000,
+          "status": "inprogress",
+          "status_detail": "67'",
+          "round": "League Stage - 6",
+          "has_stats": true,
+          "has_stream": true,
+          "has_highlights": false,
+          "teams": {
+            "home": {
+              "name": "Real Betis",
+              "code": "BET",
+              "color": "#1e4331",
+              "badge": "https://img.sportsrc.org/v3/assets/dTpmb290YmFsbC90ZWFtcy81NDMucG5nOjkxM2IxNmNlNzk.png"
+            },
+            "away": {
+              "name": "Como",
+              "code": "COM",
+              "color": "#ffffff",
+              "badge": "https://img.sportsrc.org/v3/assets/dTpmb290YmFsbC90ZWFtcy84OTUucG5nOmE0OTRkYjdiNGQ.png"
+            }
+          },
+          "score": {
+            "current": {
+              "home": 2,
+              "away": 1
+            },
+            "period_1": null,
+            "period_2": null,
+            "normal_time": null,
+            "display": "2 - 1"
+          }
+        },
+        {
+          "id": "slovan-bratislava-shakhtar-donetsk-ZjoxNjM1NzMyOjU4NDc3ZGEwNTc",
+          "title": "Slovan Bratislava vs Shakhtar Donetsk",
+          "timestamp": 1796821200000,
+          "status": "inprogress",
+          "status_detail": "Halftime",
+          "round": "League Stage - 6",
+          "has_stats": true,
+          "has_stream": true,
+          "has_highlights": false,
+          "teams": {
+            "home": {
+              "name": "Slovan Bratislava",
+              "code": "SLO",
+              "color": "#709cbe",
+              "badge": "https://img.sportsrc.org/v3/assets/dTpmb290YmFsbC90ZWFtcy82NTYucG5nOjRiM2Y5NDUzM2I.png"
+            },
+            "away": {
+              "name": "Shakhtar Donetsk",
+              "code": "SHA",
+              "color": "",
+              "badge": "https://img.sportsrc.org/v3/assets/dTpmb290YmFsbC90ZWFtcy81NTAucG5nOjFmNjVjNjUzOGU.png"
+            }
+          },
+          "score": {
+            "current": {
+              "home": 0,
+              "away": 0
+            },
+            "period_1": null,
+            "period_2": null,
+            "normal_time": null,
+            "display": "0 - 0"
+          }
+        }
+      ]
+    },
+    {
+      "league": {
+        "name": "Liga 1",
+        "country": "Indonesia",
+        "flag": "https://img.sportsrc.org/v3/assets/dTpmbGFncy9pZC5zdmc6YjhlZmRmMzU1Ng.svg",
+        "logo": "https://img.sportsrc.org/v3/assets/dTpmb290YmFsbC9sZWFndWVzLzI3NC5wbmc6ZjBjYzA2YmU1MQ.png",
+        "has_standings": true,
+        "has_odds": true,
+        "locked": true
+      },
+      "matches": [
+        {
+          "id": "arema-fc-java-united-ZjoxNjIyODY1OjEwZjMwNTZlMTM",
+          "title": "Arema FC vs Java United",
+          "timestamp": 1796821200000,
+          "status": "inprogress",
+          "status_detail": "30'",
+          "round": "Regular Season - 13",
+          "has_stats": false,
+          "has_stream": true,
+          "has_highlights": false,
+          "teams": {
+            "home": {
+              "name": "Arema FC",
+              "code": "ARE",
+              "color": "",
+              "badge": "https://img.sportsrc.org/v3/assets/dTpmb290YmFsbC90ZWFtcy8yNDM4LnBuZzo0ODRiOGMyYTdl.png"
+            },
+            "away": {
+              "name": "Java United",
+              "code": "JAV",
+              "color": "",
+              "badge": "https://img.sportsrc.org/v3/assets/dTpmb290YmFsbC90ZWFtcy8yMjQwOS5wbmc6NjI5MTJhNzMyNw.png"
+            }
+          },
+          "score": {
+            "current": {
+              "home": 1,
+              "away": 0
+            },
+            "period_1": null,
+            "period_2": null,
+            "normal_time": null,
+            "display": "1 - 0"
+          }
+        }
+      ]
+    }
+  ]
+}

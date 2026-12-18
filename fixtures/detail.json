@@ -1,0 +1,104 @@
+{
+  "success": true,
+  "data": {
+    "match_info": {
+      "id": "real-betis-como-ZjoxNjM1NjM3OmQyZDIwNTYwNGE",
+      "title": "Real Betis vs Como",
+      "timestamp": 1796838300000,
+      "status": "notstarted",
+      "status_detail": "Not started",
+      "has_stats": true,
+      "has_stream": true,
+      "has_highlights": false,
+      "league": {
+        "name": "UEFA Champions League",
+        "season": "2026/2027",
+        "round": "League Stage - 6",
+        "country": "World",
+        "flag": "https://img.sportsrc.org/v3/assets/dTpmbGFncy91bi5zdmc6MzhiYjgyN2E4MQ.svg",
+        "logo": "https://img.sportsrc.org/v3/assets/dTpmb290YmFsbC9sZWFndWVzLzIucG5nOmNkYWQ0ZDk1NDg.png",
+        "has_standings": true,
+        "has_odds": true
+      },
+      "teams": {
+        "home": {
+          "name": "Real Betis",
+          "code": "BET",
+          "color": "#1e4331",
+          "badge": "https://img.sportsrc.org/v3/assets/dTpmb290YmFsbC90ZWFtcy81NDMucG5nOjkxM2IxNmNlNzk.png"
+        },
+        "away": {
+          "name": "Como",
+          "code": "COM",
+          "color": "#ffffff",
+          "badge": "https://img.sportsrc.org/v3/assets/dTpmb290YmFsbC90ZWFtcy84OTUucG5nOmE0OTRkYjdiNGQ.png"
+        }
+      },
+      "score": {
+        "current": {
+          "home": null,
+          "away": null
+        },
+        "period_1": null,
+        "period_2": null,
+        "normal_time": null,
+        "display": "- - -"
+      },
+      "time_info": {
+        "injury_time_1": null,
+        "injury_time_2": null,
+        "period_start": null
+      }
+    },
+    "sources": [
+      {
+        "id": "stream-1",
+        "streamNo": 1,
+        "embedUrl": "https://embed.test/?id=real-betis-como-ZjoxNjM1NjM3OmQyZDIwNTYwNGE&source=lola",
+        "expiresAt": 1796799539,
+        "source": "lola",
+        "hd": true,
+        "language": "Unknown"
+      },
+      {
+        "id": "stream-2",
+        "streamNo": 2,
+        "embedUrl": "https://embed.test/?id=real-betis-como-ZjoxNjM1NjM3OmQyZDIwNTYwNGE&source=PPV",
+        "expiresAt": 1796799539,
+        "source": "PPV",
+        "hd": true,
+        "language": "Unknown"
+      },
+      {
+        "id": "stream-3",
+        "streamNo": 3,
+        "embedUrl": "https://embed.test/?id=real-betis-como-ZjoxNjM1NjM3OmQyZDIwNTYwNGE&source=capo",
+        "expiresAt": 1796799539,
+        "source": "capo",
+        "hd": true,
+        "language": "Unknown"
+      }
+    ],
+    "info": {
+      "venue": {
+        "stadium": "Estadio de la Cartuja",
+        "address": "",
+        "city": "Seville",
+        "country": "",
+        "image": "",
+        "capacity": null,
+        "surface": ""
+      },
+      "referee": {
+        "name": "Francois Letexier",
+        "country": "",
+        "photo": "",
+        "games_recorded": null,
+        "yellow_cards": null,
+        "red_cards": null,
+        "yellow_red_cards": null
+      },
+      "managers": null
+    }
+  }
+}

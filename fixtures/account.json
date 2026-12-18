@@ -1,0 +1,12 @@
+{
+  "success": true,
+  "data": {
+    "license_status": "valid",
+    "plan": "FREE",
+    "limit_daily": 1000,
+    "usage_today": 3,
+    "remaining": 997,
+    "reset_time": "00:00 UTC",
+    "reset_in": "17 Hours 6 Minutes"
+  }
+}

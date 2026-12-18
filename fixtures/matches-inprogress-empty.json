@@ -1,0 +1,13 @@
+{
+  "success": true,
+  "filters": {
+    "sport": "football",
+    "status": "inprogress",
+    "date": "upcoming"
+  },
+  "total_leagues": 0,
+  "total_matches": 0,
+  "locked_leagues": 0,
+  "locked_matches": 0,
+  "data": []
+}

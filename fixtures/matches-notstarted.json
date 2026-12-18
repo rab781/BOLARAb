@@ -1,0 +1,164 @@
+{
+  "success": true,
+  "filters": {
+    "sport": "football",
+    "status": "notstarted",
+    "date": "2026-12-09"
+  },
+  "total_leagues": 3,
+  "total_matches": 3,
+  "locked_leagues": 0,
+  "locked_matches": 0,
+  "data": [
+    {
+      "league": {
+        "name": "UEFA Champions League",
+        "country": "World",
+        "flag": "https://img.sportsrc.org/v3/assets/dTpmbGFncy91bi5zdmc6MzhiYjgyN2E4MQ.svg",
+        "logo": "https://img.sportsrc.org/v3/assets/dTpmb290YmFsbC9sZWFndWVzLzIucG5nOmNkYWQ0ZDk1NDg.png",
+        "has_standings": true,
+        "has_odds": true
+      },
+      "matches": [
+        {
+          "id": "arsenal-real-madrid-ZjoxNjM1NjEwOjU5YTI5NmMxOTk",
+          "title": "Arsenal vs Real Madrid",
+          "timestamp": 1796846400000,
+          "status": "notstarted",
+          "status_detail": "Not started",
+          "round": "League Stage - 6",
+          "has_stats": true,
+          "has_stream": true,
+          "has_highlights": false,
+          "teams": {
+            "home": {
+              "name": "Arsenal",
+              "code": "ARS",
+              "color": "#e10000",
+              "badge": "https://img.sportsrc.org/v3/assets/dTpmb290YmFsbC90ZWFtcy80Mi5wbmc6NDY3NmRmZDc0Zg.png"
+            },
+            "away": {
+              "name": "Real Madrid",
+              "code": "REA",
+              "color": "#ffffff",
+              "badge": "https://img.sportsrc.org/v3/assets/dTpmb290YmFsbC90ZWFtcy81NDEucG5nOjY0YjY3NzYxZjQ.png"
+            }
+          },
+          "score": {
+            "current": {
+              "home": null,
+              "away": null
+            },
+            "period_1": null,
+            "period_2": null,
+            "normal_time": null,
+            "display": "- - -"
+          }
+        }
+      ]
+    },
+    {
+      "league": {
+        "name": "La Liga",
+        "country": "Spain",
+        "flag": "https://img.sportsrc.org/v3/assets/dTpmbGFncy9lcy5zdmc6ODFjNzBmZTQ0NQ.svg",
+        "logo": "https://img.sportsrc.org/v3/assets/dTpmb290YmFsbC9sZWFndWVzLzE0MC5wbmc6MDBmZGQzZDA3Mg.png",
+        "has_standings": true,
+        "has_odds": true
+      },
+      "matches": [
+        {
+          "id": "rayo-vallecano-athletic-club-ZjoxNTcwNDEwOmJlMWNiNGYxZGM",
+          "title": "Rayo Vallecano vs Athletic Club",
+          "timestamp": 1796842800000,
+          "status": "notstarted",
+          "status_detail": "Not started",
+          "round": "Regular Season - 8",
+          "has_stats": true,
+          "has_stream": true,
+          "has_highlights": false,
+          "teams": {
+            "home": {
+              "name": "Rayo Vallecano",
+              "code": "RAY",
+              "color": "#110f10",
+              "badge": "https://img.sportsrc.org/v3/assets/dTpmb290YmFsbC90ZWFtcy83MjgucG5nOmY1MDY4Mzg1N2M.png"
+            },
+            "away": {
+              "name": "Athletic Club",
+              "code": "BIL",
+              "color": "#17181c",
+              "badge": "https://img.sportsrc.org/v3/assets/dTpmb290YmFsbC90ZWFtcy81MzEucG5nOjA1MzY2ZDFlNWE.png"
+            }
+          },
+          "score": {
+            "current": {
+              "home": null,
+              "away": null
+            },
+            "period_1": {
+              "home": 0,
+              "away": 0
+            },
+            "period_2": {
+              "home": 0,
+              "away": 0
+            },
+            "normal_time": {
+              "home": 0,
+              "away": 0
+            },
+            "display": "- - -"
+          }
+        }
+      ]
+    },
+    {
+      "league": {
+        "name": "Championship",
+        "country": "England",
+        "flag": "https://img.sportsrc.org/v3/assets/dTpmbGFncy9nYi1lbmcuc3ZnOmMyNzE0MjIyMzA.svg",
+        "logo": "https://img.sportsrc.org/v3/assets/dTpmb290YmFsbC9sZWFndWVzLzQwLnBuZzozMDk5ZWNiYTRm.png",
+        "has_standings": true,
+        "has_odds": true
+      },
+      "matches": [
+        {
+          "id": "lincoln-stoke-city-ZjoxNTYzMzIwOmZmODBhNjE0YzU",
+          "title": "Lincoln vs Stoke City",
+          "timestamp": 1796845500000,
+          "status": "notstarted",
+          "status_detail": "Not started",
+          "round": "Regular Season - 20",
+          "has_stats": true,
+          "has_stream": true,
+          "has_highlights": false,
+          "teams": {
+            "home": {
+              "name": "Lincoln",
+              "code": "LNC",
+              "color": "",
+              "badge": "https://img.sportsrc.org/v3/assets/dTpmb290YmFsbC90ZWFtcy8xMzc5LnBuZzoyNDYxZDJjYzk5.png"
+            },
+            "away": {
+              "name": "Stoke City",
+              "code": "STO",
+              "color": "",
+              "badge": "https://img.sportsrc.org/v3/assets/dTpmb290YmFsbC90ZWFtcy83NS5wbmc6NDk2ZGMxMTdkZQ.png"
+            }
+          },
+          "score": {
+            "current": {
+              "home": null,
+              "away": null
+            },
+            "period_1": null,
+            "period_2": null,
+            "normal_time": null,
+            "display": "- - -"
+          }
+        }
+      ]
+    }
+  ]
+}
