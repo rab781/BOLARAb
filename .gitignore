@@ -46,3 +46,9 @@ next-env.d.ts
 
 # respons asli mentah dari npm run smoke -- --save
 /fixtures/real/
+
+# playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/

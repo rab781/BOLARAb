@@ -70,4 +70,11 @@ describe("GET /api/match/[id]", () => {
     expect(res.status).toBe(404);
     expect((await res.json()).error.code).toBe("MATCH_LOCKED");
   });
+
+  it("mode fixtures: laga di liga terkunci → 404 MATCH_LOCKED seperti API asli", async () => {
+    const res = await get(LOCKED_LIVE_ID);
+
+    expect(res.status).toBe(404);
+    expect((await res.json()).error.code).toBe("MATCH_LOCKED");
+  });
 });

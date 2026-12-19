@@ -71,37 +71,37 @@ Format: `- [ ]` belum · `- [x]` selesai. Setiap task punya kriteria selesai (�
 ## Fase 2 — MVP
 
 ### Layout
-- [ ] **T2.1** `app/layout.tsx`: header, `QueryClientProvider`, latar gelap.
-- [ ] **T2.2** Nav bawah mobile (Live, Jadwal, Hasil, Favorit) + header desktop.
+- [x] **T2.1** `app/layout.tsx`: header, `QueryClientProvider`, latar gelap.
+- [x] **T2.2** Nav bawah mobile (Live, Jadwal, Hasil, Favorit) + header desktop.
 
 ### Komponen daftar
-- [ ] **T2.3** `LiveBadge` (titik merah berdenyut + menit/`status_detail`).
-- [ ] **T2.4** `TeamBadge` dengan fallback lingkaran berisi `code`.
-- [ ] **T2.5** `MatchCard`: 3 varian (live / belum mulai / selesai), angka `tabular-nums`, target sentuh ≥ 44 px.
-- [ ] **T2.6** `LeagueGroup`: header logo + nama + negara, daftar `MatchCard`.
-- [ ] **T2.7** `Skeleton`, `EmptyState`, `ErrorState` (dengan tombol coba lagi).
+- [x] **T2.3** `LiveBadge` (titik merah berdenyut + menit/`status_detail`).
+- [x] **T2.4** `TeamBadge` dengan fallback lingkaran berisi `code`.
+- [x] **T2.5** `MatchCard`: 3 varian (live / belum mulai / selesai), angka `tabular-nums`, target sentuh ≥ 44 px.
+- [x] **T2.6** `LeagueGroup`: header logo + nama + negara, daftar `MatchCard`.
+- [x] **T2.7** `Skeleton`, `EmptyState`, `ErrorState` (dengan tombol coba lagi).
 
 ### Beranda
-- [ ] **T2.8** `app/page.tsx`: seksi Live (poll 60 dtk ke proxy) + Hari ini.
-- [ ] **T2.9** Urutan kompetisi: favorit → UCL → 5 liga top → lainnya.
-- [ ] **T2.10** Sembunyikan liga `locked` + toggle "Tampilkan laga tidak tersedia".
-- [ ] **T2.11** Empty state live: tampilkan laga berikutnya + jamnya.
+- [x] **T2.8** `app/page.tsx`: seksi Live (poll 60 dtk ke proxy) + Hari ini.
+- [x] **T2.9** Urutan kompetisi: favorit → UCL → 5 liga top → lainnya.
+- [x] **T2.10** Sembunyikan liga `locked` + toggle "Tampilkan laga tidak tersedia".
+- [x] **T2.11** Empty state live: tampilkan laga berikutnya + jamnya.
   ✔ Beranda tampil benar di 375 px dan 1280 px.
 
 ### Halaman tonton
-- [ ] **T2.12** `app/match/[id]/page.tsx`: header skor (tim, skor, menit, liga, ronde).
-- [ ] **T2.13** `StreamPlayer`: iframe 16:9, `allow="fullscreen"`, `allowFullScreen`, **tanpa** `sandbox`, tanpa `referrerpolicy="no-referrer"`; state loading.
-- [ ] **T2.14** Ambil `/api/match/[id]` saat tombol tonton ditekan; jika `embedUrl` sudah > 4 menit, ambil ulang sebelum dipasang.
-- [ ] **T2.15** `SourcePicker`: chip per sumber (`streamNo`, HD, bahasa); default sumber HD pertama.
-- [ ] **T2.16** Tombol "Stream bermasalah? Coba sumber lain" (pindah ke sumber berikutnya).
-- [ ] **T2.17** State "belum ada stream": countdown + auto-refresh tiap 2 menit mulai 15 menit sebelum kick-off.
-- [ ] **T2.18** Info laga: venue, kota, wasit, pelatih (sembunyikan field kosong).
-- [ ] **T2.19** Skor header di-poll dari `/api/matches?status=live` (bukan `detail`).
-- [ ] **T2.20** Teks kecil: "Iklan di dalam player berasal dari penyedia stream."
+- [x] **T2.12** `app/match/[id]/page.tsx`: header skor (tim, skor, menit, liga, ronde).
+- [x] **T2.13** `StreamPlayer`: iframe 16:9, `allow="fullscreen"`, `allowFullScreen`, **tanpa** `sandbox`, tanpa `referrerpolicy="no-referrer"`; state loading.
+- [x] **T2.14** Ambil `/api/match/[id]` saat tombol tonton ditekan; jika `embedUrl` sudah > 4 menit, ambil ulang sebelum dipasang.
+- [x] **T2.15** `SourcePicker`: chip per sumber (`streamNo`, HD, bahasa); default sumber HD pertama.
+- [x] **T2.16** Tombol "Stream bermasalah? Coba sumber lain" (pindah ke sumber berikutnya).
+- [x] **T2.17** State "belum ada stream": countdown + auto-refresh tiap 2 menit mulai 15 menit sebelum kick-off.
+- [x] **T2.18** Info laga: venue, kota, wasit, pelatih (sembunyikan field kosong).
+- [x] **T2.19** Skor header di-poll dari `/api/matches?status=live` (bukan `detail`).
+- [x] **T2.20** Teks kecil: "Iklan di dalam player berasal dari penyedia stream."
   ✔ Dari HP: beranda → laga live → stream jalan → ganti sumber berhasil.
 
 ### Uji MVP
-- [ ] **T2.20a** Playwright: `tests/e2e/home.spec.ts` & `watch.spec.ts` dengan `SPORTSRC_MODE=fixtures` (testing-standards.md §6).
+- [x] **T2.20a** Playwright: `tests/e2e/home.spec.ts` & `watch.spec.ts` dengan `SPORTSRC_MODE=fixtures` (testing-standards.md §6).
 - [ ] **T2.21** Jalankan lokal (`SPORTSRC_MODE=live`) satu hari pertandingan penuh, catat total panggilan upstream.
   ✔ < 1.000 dan masih ada cadangan ≥ 20%.
 
@@ -109,7 +109,7 @@ Format: `- [ ]` belum · `- [x]` selesai. Setiap task punya kriteria selesai (�
 
 ## Fase 3 — Deploy & stabilisasi
 
-- [ ] **T3.1** Buat repo GitHub (private), push.
+- [x] **T3.1** Buat repo GitHub (publik: rab781/BOLARAb), push.
 - [ ] **T3.1a** `.github/workflows/ci.yml` (job `verify` + `e2e`, gitleaks, `npm audit`, `check:bundle-secrets`) sesuai deployment-workflow.md §4.1.
 - [ ] **T3.1b** Branch protection `main`: wajib PR + `verify` & `e2e` hijau. Aktifkan Dependabot.
 - [ ] **T3.2** Hubungkan Vercel (region `sin1`); set env per scope: Production (`SPORTSRC_MODE=live`, key, `ADMIN_TOKEN`, `EMBED_HOSTS`, `IMAGE_HOSTS`, …), Preview (`SPORTSRC_MODE=fixtures`).

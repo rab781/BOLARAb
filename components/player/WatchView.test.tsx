@@ -1,0 +1,113 @@
+// @vitest-environment jsdom
+import { screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { http, HttpResponse } from "msw";
+import { describe, expect, it } from "vitest";
+
+import type { LeagueGroup, MatchDetail } from "@/lib/types";
+import { WatchView } from "@/components/player/WatchView";
+import { makeMatch, makeMatchDetail, makeSource } from "@/tests/factories/match";
+import { server } from "@/tests/msw/server";
+import { renderWithQuery } from "@/tests/render";
+
+const meta = { cachedAt: "2026-12-09T12:00:00Z", stale: false, quotaLow: false };
+const inMinutes = (minutes: number) => new Date(Date.now() + minutes * 60_000).toISOString();
+
+function mockApi(detail: MatchDetail | Response, live: LeagueGroup[] = []) {
+  server.use(
+    http.get("*/api/match/:id", () =>
+      detail instanceof Response ? detail : HttpResponse.json({ data: detail, meta }),
+    ),
+    http.get("*/api/matches", () => HttpResponse.json({ data: live, meta })),
+  );
+}
+
+describe("WatchView", () => {
+  it("memutar sumber HD pertama dan bisa pindah ke sumber lain", async () => {
+    mockApi(
+      makeMatchDetail({
+        kickoff: inMinutes(-30),
+        sourcesExpireAt: inMinutes(5),
+        sources: [
+          makeSource({ id: "a", label: "Stream 1", hd: false, embedUrl: "https://embed.test/a" }),
+          makeSource({ id: "b", label: "Stream 2", hd: true, embedUrl: "https://embed.test/b" }),
+        ],
+      }),
+    );
+    renderWithQuery(<WatchView id="1001" />);
+
+    const frame = await screen.findByTitle("Stream Stream 2");
+    expect(frame).toHaveAttribute("src", "https://embed.test/b");
+    expect(screen.getByText("Iklan di dalam player berasal dari penyedia stream.")).toBeVisible();
+
+    await userEvent.click(screen.getByRole("button", { name: /coba sumber lain/i }));
+    expect(screen.getByTitle("Stream Stream 1")).toHaveAttribute("src", "https://embed.test/a");
+    expect(screen.getByRole("button", { name: /stream 1/i })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+  });
+
+  it("menampilkan info laga tanpa baris kosong", async () => {
+    mockApi(makeMatchDetail({ referee: null, sourcesExpireAt: inMinutes(5) }));
+    renderWithQuery(<WatchView id="1001" />);
+    expect(await screen.findByText("Emirates Stadium, London")).toBeInTheDocument();
+    expect(screen.getByText("Mikel Arteta")).toBeInTheDocument();
+    expect(screen.queryByText("Wasit")).not.toBeInTheDocument();
+  });
+
+  it("skor header diambil dari daftar live", async () => {
+    mockApi(makeMatchDetail({ kickoff: inMinutes(-60), sourcesExpireAt: inMinutes(5) }), [
+      {
+        league: makeMatchDetail().league,
+        matches: [makeMatch({ id: "1001", score: { home: 3, away: 1 }, statusText: "80'" })],
+      },
+    ]);
+    renderWithQuery(<WatchView id="1001" />);
+    expect(await screen.findByLabelText("Skor 3 - 1")).toBeInTheDocument();
+    expect(screen.getByText("80'")).toBeInTheDocument();
+  });
+
+  it("belum ada sumber: countdown kick-off", async () => {
+    mockApi(
+      makeMatchDetail({
+        status: "notstarted",
+        statusText: null,
+        kickoff: inMinutes(90),
+        sources: [],
+        sourcesExpireAt: null,
+      }),
+    );
+    renderWithQuery(<WatchView id="1001" />);
+    expect(await screen.findByText("Kick-off dalam")).toBeInTheDocument();
+    expect(screen.getByText("Stream biasanya muncul menjelang kick-off.")).toBeInTheDocument();
+    expect(screen.queryByTitle(/stream/i)).not.toBeInTheDocument();
+  });
+
+  it("laga terkunci: pesan tidak tersedia di paket gratis", async () => {
+    mockApi(
+      HttpResponse.json(
+        { error: { code: "MATCH_LOCKED", message: "x", retryable: false } },
+        { status: 404 },
+      ),
+    );
+    renderWithQuery(<WatchView id="1001" />);
+    expect(await screen.findByText("Laga ini tidak tersedia di paket gratis")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Kembali ke daftar laga" })).toHaveAttribute(
+      "href",
+      "/",
+    );
+  });
+
+  it("error server: tombol coba lagi", async () => {
+    mockApi(
+      HttpResponse.json(
+        { error: { code: "UPSTREAM_ERROR", message: "Penyedia data sedang bermasalah" } },
+        { status: 502 },
+      ),
+    );
+    renderWithQuery(<WatchView id="1001" />);
+    expect(await screen.findByRole("alert")).toHaveTextContent("Penyedia data sedang bermasalah");
+    expect(screen.getByRole("button", { name: "Coba lagi" })).toBeInTheDocument();
+  });
+});

@@ -176,7 +176,7 @@ describe("toMatchDetail()", () => {
   it("memetakan semua sumber dengan label dan bahasa", () => {
     const result = toMatchDetail(detail);
     expect(result.sources.map((s) => s.label)).toEqual(["Stream 1", "Stream 2", "Stream 3"]);
-    expect(result.sources[0]).toMatchObject({ hd: true, language: "Unknown" });
+    expect(result.sources[0]).toMatchObject({ hd: true, language: null });
   });
 
   it("menaruh sumber HD di urutan pertama", () => {

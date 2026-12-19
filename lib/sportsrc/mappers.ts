@@ -176,7 +176,7 @@ export function toMatchDetail(
       label: `Stream ${number}`,
       embedUrl,
       hd: source.hd === true,
-      language: text(source.language),
+      language: sourceLanguage(source.language),
     });
     if (source.expiresAt) expiries.push(source.expiresAt);
   });
@@ -212,4 +212,10 @@ export function detailTtlSeconds(detail: MatchDetail, now: number = Date.now()):
   if (!detail.sourcesExpireAt) return DETAIL_TTL_WITHOUT_SOURCES;
   const secondsLeft = (Date.parse(detail.sourcesExpireAt) - now) / 1000 - EXPIRY_SAFETY_MARGIN;
   return Math.max(DETAIL_TTL_MIN, Math.floor(secondsLeft));
+}
+
+/** "Unknown" dari API tidak berguna bagi penonton; disembunyikan seperti bahasa kosong. */
+function sourceLanguage(value: string | null | undefined): string | null {
+  const language = text(value);
+  return language && language.toLowerCase() !== "unknown" ? language : null;
 }

@@ -1,5 +1,6 @@
 import "@testing-library/jest-dom/vitest";
 
+import { cleanup } from "@testing-library/react";
 import { afterAll, afterEach, beforeAll, beforeEach, vi } from "vitest";
 
 import { resetCacheForTests } from "@/lib/cache";
@@ -25,6 +26,8 @@ beforeEach(async () => {
 });
 
 afterEach(() => {
+  // globals: false → Testing Library tidak mendaftarkan cleanup otomatis.
+  cleanup();
   server.resetHandlers();
   server.events.removeAllListeners();
   vi.useRealTimers();

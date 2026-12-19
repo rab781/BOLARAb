@@ -5,7 +5,7 @@ import matchesFinished from "@/fixtures/matches-finished.json";
 import matchesInprogress from "@/fixtures/matches-inprogress.json";
 import matchesNotstarted from "@/fixtures/matches-notstarted.json";
 
-import { NotFoundError, UpstreamError } from "./errors";
+import { NotFoundError, PremiumOnlyError, UpstreamError } from "./errors";
 
 // Sumber data untuk SPORTSRC_MODE=fixtures (lokal, CI, preview): nol panggilan ke SportSRC.
 // Mengembalikan JSON mentah berbentuk respons upstream asli, sehingga melewati schema & mapper
@@ -75,6 +75,10 @@ export function readFixture(params: Record<string, string>, now: number = Date.n
     case "detail": {
       const found = findMatch(params.id ?? "");
       if (!found) throw new NotFoundError("Laga tidak ditemukan di fixtures");
+      // Seperti API asli: detail laga di liga terkunci ditolak (403 → PremiumOnlyError).
+      if ((found.group.league as { locked?: boolean }).locked === true) {
+        throw new PremiumOnlyError("Liga terkunci di paket Free");
+      }
 
       // Aturan fixture: laga yang belum mulai belum punya sumber stream.
       const hasSources = found.match.status !== "notstarted";
