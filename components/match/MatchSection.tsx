@@ -31,7 +31,7 @@ export function MatchSection({
   emptyTitle,
   emptyDetail,
 }: MatchSectionProps) {
-  const headingId = `section-${title.toLowerCase().replace(/\s+/g, "-")}`;
+  const headingId = `section-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
   const groups = query.data ? sortLeagueGroups(query.data.data) : [];
   const visible = visibleLeagueGroups(groups, showLocked);
   const hiddenCount = groups.length - visible.length;
