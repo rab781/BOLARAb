@@ -21,6 +21,9 @@ test("toggle menampilkan liga yang tidak tersedia", async ({ page }) => {
   const live = page.getByRole("region", { name: "Sedang live" });
   await expect(live.getByRole("region", { name: "UEFA Champions League" })).toBeVisible();
 
-  await page.getByRole("switch", { name: /tidak tersedia/i }).check({ force: true });
+  // Checkbox asli disembunyikan (sr-only); klik label seperti pengguna. WebKit tidak mengubah
+  // checkbox 1px yang diklik paksa.
+  await page.getByText("Tampilkan laga yang tidak tersedia di paket gratis").click();
+  await expect(page.getByRole("switch", { name: /tidak tersedia/i })).toBeChecked();
   await expect(live.getByRole("region", { name: "Liga 1" })).toBeVisible();
 });
