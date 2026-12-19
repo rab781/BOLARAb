@@ -18,7 +18,7 @@ describe("ok()", () => {
     const res = ok([1], meta, { ttlSeconds: 300 });
     expect(res.status).toBe(200);
     expect(res.headers.get("Cache-Control")).toBe(
-      "public, max-age=0, s-maxage=300, stale-while-revalidate=600",
+      "public, max-age=0, s-maxage=300, stale-while-revalidate=30",
     );
     expect(await res.json()).toEqual({
       data: [1],

@@ -92,7 +92,12 @@ export async function GET(request: Request) {
       stale: results.some((r) => r.stale),
       cachedAt: results.map((r) => r.cachedAt).sort()[0]!,
     };
-    return ok(groups, meta, { ttlSeconds: BASE_TTL_SECONDS[status] });
+    // CDN hanya boleh menyimpan selama data masih segar; data basi tidak di-cache CDN sama sekali,
+    // agar pembaruan cache server (setelah respons, lewat after()) langsung terlihat.
+    const freshForSeconds = meta.stale
+      ? 0
+      : (Math.min(...results.map((r) => r.freshUntil)) - Date.now()) / 1000;
+    return ok(groups, meta, { ttlSeconds: freshForSeconds });
   } catch (error) {
     return errorToResponse(error);
   }

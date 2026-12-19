@@ -1,5 +1,6 @@
 import { LRUCache } from "lru-cache";
 
+import { runInBackground } from "@/lib/background";
 import { QuotaExhaustedError } from "@/lib/sportsrc/errors";
 
 // Cache bersama untuk semua respons upstream (design.md §4.2):
@@ -27,6 +28,8 @@ export type CachedResult<T> = {
   stale: boolean;
   /** ISO 8601 UTC */
   cachedAt: string;
+  /** epoch ms saat data menjadi basi (untuk Cache-Control CDN) */
+  freshUntil: number;
 };
 
 export type CachedOptions = {
@@ -94,8 +97,8 @@ export async function cached<T>(
       }
     }
     if (allowFetch) {
-      // Perbarui di latar; kegagalan diabaikan karena data lama masih bisa disajikan.
-      refresh(fullKey, ttlSeconds, fetcher).catch(() => undefined);
+      // Perbarui di latar (after() di server); kegagalan dicatat, data lama tetap disajikan.
+      runInBackground("cache", () => refresh(fullKey, ttlSeconds, fetcher));
     }
     return toResult(entry, true);
   }
@@ -151,7 +154,12 @@ function refresh<T>(fullKey: string, ttlSeconds: Ttl<T>, fetcher: () => Promise<
 }
 
 function toResult<T>(entry: CacheEntry<T>, stale: boolean): CachedResult<T> {
-  return { value: entry.value, stale, cachedAt: new Date(entry.storedAt).toISOString() };
+  return {
+    value: entry.value,
+    stale,
+    cachedAt: new Date(entry.storedAt).toISOString(),
+    freshUntil: entry.freshUntil,
+  };
 }
 
 /** Hanya untuk tes. */

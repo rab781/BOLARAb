@@ -34,6 +34,12 @@ export type ResponseMeta = {
   stale: boolean;
 };
 
+/**
+ * Masa tenggang CDN setelah s-maxage habis. Dibuat pendek: CDN menyajikan salinan basi selama
+ * memperbarui, dan masa tenggang panjang membuat skor dan daftar laga tertinggal lama.
+ */
+const STALE_GRACE_SECONDS = 30;
+
 type OkOptions = {
   /** Untuk header Cache-Control. Tanpa nilai = no-store. */
   ttlSeconds?: number;
@@ -43,7 +49,7 @@ export function ok<T>(data: T, meta: ResponseMeta, options: OkOptions = {}) {
   const ttl = options.ttlSeconds;
   const cacheControl =
     ttl !== undefined && Number.isFinite(ttl) && ttl > 0
-      ? `public, max-age=0, s-maxage=${Math.floor(ttl)}, stale-while-revalidate=${Math.floor(ttl * 2)}`
+      ? `public, max-age=0, s-maxage=${Math.floor(ttl)}, stale-while-revalidate=${Math.min(STALE_GRACE_SECONDS, Math.floor(ttl))}`
       : "no-store";
 
   return Response.json(
