@@ -25,8 +25,8 @@ describe("GET /api/match/[id]", () => {
     expect(body.data.sources).toHaveLength(3);
     expect(body.data.sources[0]).toMatchObject({ hd: true, label: "Stream 1" });
     expect(body.data.sourcesExpireAt).toEqual(expect.any(String));
-    // Link stream tidak boleh lama di CDN
-    expect(res.headers.get("Cache-Control")).toMatch(/s-maxage=60\b/);
+    // Link stream berlaku ±5 menit: jangan di-cache CDN sama sekali
+    expect(res.headers.get("Cache-Control")).toBe("no-store");
   });
 
   it("laga belum mulai → sources kosong", async () => {

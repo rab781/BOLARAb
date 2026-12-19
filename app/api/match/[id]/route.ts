@@ -45,8 +45,9 @@ export async function GET(request: Request, ctx: RouteContext<"/api/match/[id]">
       { allowFetch: canCallUpstream("detail") },
     );
 
-    // Link stream tidak boleh di-cache CDN lebih lama dari masa berlakunya.
-    return ok(result.value, result, { ttlSeconds: Math.min(60, detailTtlSeconds(result.value)) });
+    // no-store: link stream hanya berlaku ±5 menit. Cache CDN (apalagi stale-while-revalidate)
+    // bisa mengirim link yang sudah kedaluwarsa; cache bersama di Redis sudah melindungi kuota.
+    return ok(result.value, result);
   } catch (error) {
     if (error instanceof PremiumOnlyError || error instanceof NotFoundError) {
       const reason = error instanceof PremiumOnlyError ? "locked" : "not_found";
