@@ -212,9 +212,9 @@ describe("toMatchDetail()", () => {
 describe("detailTtlSeconds()", () => {
   const now = Date.parse("2026-12-09T13:00:00Z");
 
-  it("berlaku sampai 60 dtk sebelum link kedaluwarsa", () => {
+  it("berlaku sampai 2 menit sebelum link kedaluwarsa", () => {
     const detail = makeMatchDetail({ sourcesExpireAt: "2026-12-09T13:05:00.000Z" });
-    expect(detailTtlSeconds(detail, now)).toBe(240);
+    expect(detailTtlSeconds(detail, now)).toBe(180);
   });
 
   it("minimal 30 dtk", () => {

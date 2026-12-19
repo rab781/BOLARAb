@@ -205,9 +205,11 @@ export function toQuotaInfo(response: UpstreamAccountResponse): QuotaInfo {
 
 const DETAIL_TTL_WITHOUT_SOURCES = 120; // design.md §6.4: cek ulang tiap 2 menit menjelang kick-off
 const DETAIL_TTL_MIN = 30;
-const EXPIRY_SAFETY_MARGIN = 60;
+// Link yang dikirim ke browser harus masih berlaku ≥ 2 menit: lebih besar dari margin 60 dtk
+// di StreamPlayer, sehingga link yang baru diterima tidak langsung dianggap kedaluwarsa.
+const EXPIRY_SAFETY_MARGIN = 120;
 
-/** TTL cache detail: sampai expiresAt − 60 dtk (design.md §4.2), minimal 30 dtk. */
+/** TTL cache detail: sampai expiresAt − 120 dtk (design.md §4.2), minimal 30 dtk. */
 export function detailTtlSeconds(detail: MatchDetail, now: number = Date.now()): number {
   if (!detail.sourcesExpireAt) return DETAIL_TTL_WITHOUT_SOURCES;
   const secondsLeft = (Date.parse(detail.sourcesExpireAt) - now) / 1000 - EXPIRY_SAFETY_MARGIN;
