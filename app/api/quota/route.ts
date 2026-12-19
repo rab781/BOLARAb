@@ -4,7 +4,7 @@ import { cached } from "@/lib/cache";
 import { getEnv } from "@/lib/env";
 import { errorToResponse, fail, ok } from "@/lib/http/respond";
 import { recordRemaining } from "@/lib/quota";
-import { ensureServerInit } from "@/lib/server-init";
+import { prepareRequest } from "@/lib/server-init";
 import { getAccount } from "@/lib/sportsrc/client";
 import { toQuotaInfo } from "@/lib/sportsrc/mappers";
 
@@ -25,7 +25,8 @@ function isAuthorized(request: Request, adminToken: string | undefined) {
 
 export async function GET(request: Request) {
   try {
-    ensureServerInit();
+    const rejection = await prepareRequest(request);
+    if (rejection) return rejection;
     const env = getEnv();
     if (!isAuthorized(request, env.ADMIN_TOKEN)) {
       return fail("UNAUTHORIZED", "Token admin tidak valid", 401);

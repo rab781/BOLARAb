@@ -4,7 +4,7 @@ inclusion: always
 
 # Alur Kerja Penerapan — BOLARAb
 
-Platform: **GitHub** (repo private) → **GitHub Actions** (CI) → **Vercel** (Hobby) + **Upstash Redis** (free). Lihat design.md §4.1 dan roadmap.md Fase 3.
+Platform: **GitHub** (repo publik `rab781/BOLARAb`, branch utama `master`) → **GitHub Actions** (CI) → **Vercel** (Hobby) + **Upstash Redis** (free). Lihat design.md §4.1 dan roadmap.md Fase 3.
 
 ---
 

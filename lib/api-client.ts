@@ -5,6 +5,8 @@ export type ApiMeta = {
   cachedAt: string;
   stale: boolean;
   quotaLow: boolean;
+  /** Kuota SportSRC hari ini habis; data yang tampil adalah cache terakhir. */
+  quotaExhausted?: boolean;
 };
 
 export type ApiResult<T> = {
@@ -25,10 +27,14 @@ export class ApiError extends Error {
 
 const NETWORK_MESSAGE = "Tidak bisa terhubung. Periksa koneksi internet lalu coba lagi.";
 
-export async function fetchApi<T>(path: string, signal?: AbortSignal): Promise<ApiResult<T>> {
+export async function fetchApi<T>(
+  path: string,
+  signal?: AbortSignal,
+  headers: Record<string, string> = {},
+): Promise<ApiResult<T>> {
   let response: Response;
   try {
-    response = await fetch(path, { signal, headers: { Accept: "application/json" } });
+    response = await fetch(path, { signal, headers: { Accept: "application/json", ...headers } });
   } catch (error) {
     if (error instanceof DOMException && error.name === "AbortError") throw error;
     throw new ApiError("NETWORK_ERROR", 0, NETWORK_MESSAGE);
@@ -53,5 +59,16 @@ export function isPermanentError(error: unknown): boolean {
     (error.code === "MATCH_NOT_FOUND" ||
       error.code === "MATCH_LOCKED" ||
       error.code === "INVALID_QUERY")
+  );
+}
+
+type QueryLike = { data?: { meta: ApiMeta } | undefined; error?: unknown };
+
+/** Kuota habis menurut salah satu respons (meta) atau error 503 QUOTA_EXHAUSTED. */
+export function isQuotaExhaustedIn(queries: QueryLike[]): boolean {
+  return queries.some(
+    (query) =>
+      query.data?.meta.quotaExhausted === true ||
+      (query.error instanceof ApiError && query.error.code === "QUOTA_EXHAUSTED"),
   );
 }

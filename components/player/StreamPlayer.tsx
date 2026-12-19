@@ -55,7 +55,8 @@ export function StreamPlayer({ source, expiresAt, onExpired }: StreamPlayerProps
       <iframe
         ref={frameRef}
         title={`Stream ${source.label}`}
-        allow="fullscreen; autoplay; encrypted-media; picture-in-picture"
+        allow="fullscreen"
+        loading="lazy"
         allowFullScreen
         onLoad={(event) => {
           if (event.currentTarget.src === new URL(source.embedUrl).href) {

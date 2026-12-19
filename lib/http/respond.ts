@@ -1,4 +1,4 @@
-import { isQuotaLow } from "@/lib/quota";
+import { isQuotaExhausted, isQuotaLow } from "@/lib/quota";
 import {
   NotFoundError,
   PremiumOnlyError,
@@ -12,6 +12,7 @@ import {
 export type ErrorCode =
   | "INVALID_QUERY"
   | "UNAUTHORIZED"
+  | "FORBIDDEN"
   | "MATCH_NOT_FOUND"
   | "MATCH_LOCKED"
   | "METHOD_NOT_ALLOWED"
@@ -46,7 +47,15 @@ export function ok<T>(data: T, meta: ResponseMeta, options: OkOptions = {}) {
       : "no-store";
 
   return Response.json(
-    { data, meta: { cachedAt: meta.cachedAt, stale: meta.stale, quotaLow: isQuotaLow() } },
+    {
+      data,
+      meta: {
+        cachedAt: meta.cachedAt,
+        stale: meta.stale,
+        quotaLow: isQuotaLow(),
+        quotaExhausted: isQuotaExhausted(),
+      },
+    },
     { headers: { "Cache-Control": cacheControl } },
   );
 }

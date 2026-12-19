@@ -2,10 +2,12 @@
 
 import { useState } from "react";
 
+import { isQuotaExhaustedIn } from "@/lib/api-client";
 import type { MatchListStatus } from "@/lib/types";
 import { useMatches } from "@/hooks/useMatches";
 import { useNow } from "@/hooks/useNow";
 import { MatchSection } from "@/components/match/MatchSection";
+import { QuotaBanner } from "@/components/states/QuotaBanner";
 import { Toggle } from "@/components/ui/Toggle";
 
 type DayListProps = {
@@ -22,6 +24,7 @@ export function DayList({ status, title, emptyTitle }: DayListProps) {
 
   return (
     <div className="flex flex-col gap-4">
+      <QuotaBanner isVisible={isQuotaExhaustedIn([query])} />
       <MatchSection
         title={title}
         query={query}

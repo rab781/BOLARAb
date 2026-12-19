@@ -3,7 +3,7 @@
 import { useCallback, useState } from "react";
 import Link from "next/link";
 
-import { ApiError } from "@/lib/api-client";
+import { ApiError, isQuotaExhaustedIn } from "@/lib/api-client";
 import type { LeagueGroup, MatchDetail } from "@/lib/types";
 import { useMatchDetail } from "@/hooks/useMatchDetail";
 import { useMatches } from "@/hooks/useMatches";
@@ -16,6 +16,7 @@ import { StreamPlayer } from "@/components/player/StreamPlayer";
 import { WatchSkeleton } from "@/components/player/WatchSkeleton";
 import { EmptyState } from "@/components/states/EmptyState";
 import { ErrorState } from "@/components/states/ErrorState";
+import { QuotaBanner } from "@/components/states/QuotaBanner";
 
 type WatchViewProps = {
   id: string;
@@ -83,6 +84,7 @@ export function WatchView({ id }: WatchViewProps) {
 
   return (
     <div className="flex flex-col gap-5">
+      <QuotaBanner isVisible={isQuotaExhaustedIn([detailQuery, live])} />
       <ScoreBoard match={match} />
 
       {selected ? (

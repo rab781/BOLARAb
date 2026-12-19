@@ -5,7 +5,7 @@ import { getEnv } from "@/lib/env";
 import { errorToResponse, fail, ok } from "@/lib/http/respond";
 import { filterByKickoff, mergeLeagueGroups } from "@/lib/match-groups";
 import { canCallUpstream, ttlMultiplier } from "@/lib/quota";
-import { ensureServerInit } from "@/lib/server-init";
+import { prepareRequest } from "@/lib/server-init";
 import { getMatches, type UpstreamMatchStatus } from "@/lib/sportsrc/client";
 import { toLeagueGroups } from "@/lib/sportsrc/mappers";
 import { isDateInRange, localDayInUtc, todayIn } from "@/lib/time";
@@ -54,7 +54,8 @@ export async function GET(request: Request) {
   }
 
   try {
-    ensureServerInit();
+    const rejection = await prepareRequest(request);
+    if (rejection) return rejection;
     const env = getEnv();
     const ttl = BASE_TTL_SECONDS[status] * ttlMultiplier();
     const allowFetch = canCallUpstream(status === "live" ? "live" : "other");

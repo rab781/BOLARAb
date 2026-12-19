@@ -153,6 +153,7 @@ Jangan pernah meneruskan isi error mentah dari SportSRC, stack trace, atau API k
 | 200 | — | Sukses (termasuk `meta.stale: true`) | — |
 | 400 | `INVALID_QUERY` | Query tidak valid (Zod gagal) | false |
 | 401 | `UNAUTHORIZED` | `/api/quota` tanpa/ salah token | false |
+| 403 | `FORBIDDEN` | Request lintas situs (`Sec-Fetch-Site: cross-site`) ke `/api/*` (security-policies.md §7) | false |
 | 404 | `MATCH_NOT_FOUND` | Upstream 404 (laga tanpa stream / bukan bola) | false |
 | 403 → 404 | `MATCH_LOCKED` | Laga di kompetisi terkunci paket Free; dikirim sebagai **404** agar klien tidak mengira masalah izin | false |
 | 405 | `METHOD_NOT_ALLOWED` | Method selain GET | false |

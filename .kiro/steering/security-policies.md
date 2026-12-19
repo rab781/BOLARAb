@@ -78,13 +78,13 @@ Respons upstream diperlakukan seperti input pengguna:
 
 ### Content Security Policy
 
-Dipasang di `next.config.ts` (`headers()`), dengan nonce untuk skrip Next:
+Dipasang di `next.config.ts` (`headers()`) lewat `lib/security-headers.ts`, **tanpa nonce**. Nonce mewajibkan setiap halaman dirender per request sehingga kerangka statis (cacheComponents/PPR) hilang; sebagai gantinya script inline Next diizinkan dengan `'unsafe-inline'`. Risiko ini diterima karena tidak ada HTML dari pengguna dan `dangerouslySetInnerHTML` dilarang lint. Mode diatur `CSP_MODE` (`report-only` → `enforce`).
 
 ```
 default-src 'self';
-script-src 'self' 'nonce-{nonce}' 'strict-dynamic';
+script-src 'self' 'unsafe-inline';
 style-src 'self' 'unsafe-inline';
-img-src 'self' data: https://{CDN_BADGE_HOST};
+img-src 'self' data: blob: https://{CDN_BADGE_HOST};
 frame-src https://{EMBED_HOSTS};
 connect-src 'self';
 font-src 'self';

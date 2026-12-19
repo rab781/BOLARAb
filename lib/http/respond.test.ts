@@ -20,7 +20,10 @@ describe("ok()", () => {
     expect(res.headers.get("Cache-Control")).toBe(
       "public, max-age=0, s-maxage=300, stale-while-revalidate=600",
     );
-    expect(await res.json()).toEqual({ data: [1], meta: { ...meta, quotaLow: false } });
+    expect(await res.json()).toEqual({
+      data: [1],
+      meta: { ...meta, quotaLow: false, quotaExhausted: false },
+    });
   });
 
   it("tanpa TTL → no-store", () => {

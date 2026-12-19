@@ -2,18 +2,23 @@
 
 import { useState } from "react";
 
+import { isQuotaExhaustedIn } from "@/lib/api-client";
 import { nextPlayableMatch } from "@/lib/league-order";
+import { livePollInterval } from "@/lib/polling";
 import { formatKickoff } from "@/lib/time";
 import { useMatches } from "@/hooks/useMatches";
 import { useNow } from "@/hooks/useNow";
 import { MatchSection } from "@/components/match/MatchSection";
+import { QuotaBanner } from "@/components/states/QuotaBanner";
 import { Toggle } from "@/components/ui/Toggle";
 
 export function HomeView() {
   const [showLocked, setShowLocked] = useState(false);
   const now = useNow(30_000);
-  const live = useMatches("live");
   const upcoming = useMatches("upcoming");
+  const live = useMatches("live", undefined, {
+    refetchIntervalMs: (liveGroups) => livePollInterval(liveGroups, upcoming.data?.data, now),
+  });
 
   const next = upcoming.data ? nextPlayableMatch(upcoming.data.data, now) : null;
   const nextText = next
@@ -22,6 +27,7 @@ export function HomeView() {
 
   return (
     <div className="flex flex-col gap-8">
+      <QuotaBanner isVisible={isQuotaExhaustedIn([live, upcoming])} />
       <MatchSection
         title="Sedang live"
         query={live}

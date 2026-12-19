@@ -18,12 +18,14 @@ export function matchesQueryKey(status: MatchListStatus, date?: string) {
 
 type UseMatchesOptions = {
   enabled?: boolean;
+  /** Ganti interval poll bawaan; fungsi menerima data terakhir (polling adaptif live). */
+  refetchIntervalMs?: number | ((data: LeagueGroup[] | undefined) => number);
 };
 
 export function useMatches(
   status: MatchListStatus,
   date?: string,
-  { enabled = true }: UseMatchesOptions = {},
+  { enabled = true, refetchIntervalMs }: UseMatchesOptions = {},
 ) {
   return useQuery({
     queryKey: matchesQueryKey(status, date),
@@ -33,7 +35,10 @@ export function useMatches(
       return fetchApi<LeagueGroup[]>(`/api/matches?${params}`, signal);
     },
     enabled,
-    refetchInterval: POLL_INTERVAL_MS[status],
+    refetchInterval: (query) =>
+      typeof refetchIntervalMs === "function"
+        ? refetchIntervalMs(query.state.data?.data)
+        : (refetchIntervalMs ?? POLL_INTERVAL_MS[status]),
     staleTime: POLL_INTERVAL_MS[status] / 2,
   });
 }

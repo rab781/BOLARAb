@@ -92,6 +92,26 @@ export async function cached<T>(
   return toResult(await refresh(fullKey, ttlSeconds, fetcher), false);
 }
 
+/**
+ * Negative cache: ingat bahwa kunci ini menghasilkan "tidak ada" (mis. detail 404) agar id acak
+ * yang diulang tidak terus memanggil upstream (security-policies.md §7). Menyimpan kode alasannya.
+ */
+export async function rememberMissing(key: string, reason: string, seconds: number) {
+  const now = Date.now();
+  const entry: CacheEntry<string> = {
+    value: reason,
+    storedAt: now,
+    freshUntil: now + seconds * 1000,
+  };
+  await store.set(`${keyPrefix}missing:${key}`, entry, seconds);
+}
+
+/** Kode alasan jika kunci masih tercatat "tidak ada", atau null. */
+export async function getRememberedMissing(key: string): Promise<string | null> {
+  const entry = await store.get<string>(`${keyPrefix}missing:${key}`);
+  return entry && entry.freshUntil > Date.now() ? entry.value : null;
+}
+
 function refresh<T>(fullKey: string, ttlSeconds: Ttl<T>, fetcher: () => Promise<T>) {
   const running = inFlight.get(fullKey);
   if (running) return running as Promise<CacheEntry<T>>;

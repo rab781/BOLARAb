@@ -1,7 +1,11 @@
 import type { NextConfig } from "next";
 
+import { buildSecurityHeaders, type CspMode, parseHostList } from "./lib/security-headers";
+
+// CSP mulai sebagai Report-Only selama 1 minggu, lalu set CSP_MODE=enforce (security-policies.md §5).
+const cspMode: CspMode = process.env.CSP_MODE === "enforce" ? "enforce" : "report-only";
+
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
@@ -11,6 +15,19 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  async headers() {
+    return [
+      {
+        source: "/(.*)",
+        headers: buildSecurityHeaders({
+          embedHosts: parseHostList(process.env.EMBED_HOSTS),
+          imageHosts: parseHostList(process.env.IMAGE_HOSTS),
+          mode: cspMode,
+          isDev: process.env.NODE_ENV === "development",
+        }),
+      },
+    ];
   },
 };
 

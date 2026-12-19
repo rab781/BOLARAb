@@ -1,11 +1,12 @@
 import { z } from "zod";
 
-import { cached } from "@/lib/cache";
+import { cached, getRememberedMissing, rememberMissing } from "@/lib/cache";
 import { getEnv } from "@/lib/env";
 import { errorToResponse, fail, ok } from "@/lib/http/respond";
 import { canCallUpstream } from "@/lib/quota";
-import { ensureServerInit } from "@/lib/server-init";
+import { prepareRequest } from "@/lib/server-init";
 import { getDetail } from "@/lib/sportsrc/client";
+import { NotFoundError, PremiumOnlyError } from "@/lib/sportsrc/errors";
 import { detailTtlSeconds, toMatchDetail } from "@/lib/sportsrc/mappers";
 
 // GET /api/match/[id] — detail laga + link stream (api-standards.md §2).
@@ -14,7 +15,10 @@ import { detailTtlSeconds, toMatchDetail } from "@/lib/sportsrc/mappers";
 
 const paramsSchema = z.object({ id: z.string().regex(/^[A-Za-z0-9_-]{1,128}$/) });
 
-export async function GET(_request: Request, ctx: RouteContext<"/api/match/[id]">) {
+/** 404/terkunci diingat 10 menit (security-policies.md §7, task.md T3.6). */
+const MISSING_TTL_SECONDS = 10 * 60;
+
+export async function GET(request: Request, ctx: RouteContext<"/api/match/[id]">) {
   const parsed = paramsSchema.safeParse(await ctx.params);
   if (!parsed.success) {
     return fail("INVALID_QUERY", "id tidak valid", 400, { details: { field: "id" } });
@@ -22,8 +26,13 @@ export async function GET(_request: Request, ctx: RouteContext<"/api/match/[id]"
   const { id } = parsed.data;
 
   try {
-    ensureServerInit();
+    const rejection = await prepareRequest(request);
+    if (rejection) return rejection;
     const env = getEnv();
+
+    const missing = await getRememberedMissing(`detail:${id}`);
+    if (missing === "locked") return errorToResponse(new PremiumOnlyError("negative cache"));
+    if (missing === "not_found") return errorToResponse(new NotFoundError("negative cache"));
 
     const result = await cached(
       `detail:${id}`,
@@ -39,6 +48,10 @@ export async function GET(_request: Request, ctx: RouteContext<"/api/match/[id]"
     // Link stream tidak boleh di-cache CDN lebih lama dari masa berlakunya.
     return ok(result.value, result, { ttlSeconds: Math.min(60, detailTtlSeconds(result.value)) });
   } catch (error) {
+    if (error instanceof PremiumOnlyError || error instanceof NotFoundError) {
+      const reason = error instanceof PremiumOnlyError ? "locked" : "not_found";
+      await rememberMissing(`detail:${id}`, reason, MISSING_TTL_SECONDS).catch(() => undefined);
+    }
     return errorToResponse(error);
   }
 }

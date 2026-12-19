@@ -110,16 +110,19 @@ Format: `- [ ]` belum · `- [x]` selesai. Setiap task punya kriteria selesai (�
 ## Fase 3 — Deploy & stabilisasi
 
 - [x] **T3.1** Buat repo GitHub (publik: rab781/BOLARAb), push.
-- [ ] **T3.1a** `.github/workflows/ci.yml` (job `verify` + `e2e`, gitleaks, `npm audit`, `check:bundle-secrets`) sesuai deployment-workflow.md §4.1.
+- [x] **T3.1a** `.github/workflows/ci.yml` (job `verify` + `e2e`, gitleaks, `npm audit`, `check:bundle-secrets`) sesuai deployment-workflow.md §4.1.
 - [ ] **T3.1b** Branch protection `main`: wajib PR + `verify` & `e2e` hijau. Aktifkan Dependabot.
 - [ ] **T3.2** Hubungkan Vercel (region `sin1`); set env per scope: Production (`SPORTSRC_MODE=live`, key, `ADMIN_TOKEN`, `EMBED_HOSTS`, `IMAGE_HOSTS`, …), Preview (`SPORTSRC_MODE=fixtures`).
 - [ ] **T3.3** Buat database Upstash Redis (free), tambah adapter Redis di `lib/cache.ts`, set env `CACHE_DRIVER=redis`, `CACHE_PREFIX=prod:`, `UPSTASH_REDIS_REST_URL/TOKEN`.
-- [ ] **T3.4** Simpan penghitung kuota di Redis (bukan memori) agar konsisten antar instance.
-- [ ] **T3.5** Banner "Kuota data hari ini habis, data mungkin tertunda" saat `remaining = 0`.
-- [ ] **T3.6** Rate-limit 60 req/menit per IP di `/api/*` via Upstash Ratelimit; tolak `Sec-Fetch-Site: cross-site`; negative-cache 404 detail 10 menit (security-policies.md §7).
-- [ ] **T3.7** CSP + header keamanan (security-policies.md §5): mulai `Report-Only` 1 minggu, lalu tegakkan.
-- [ ] **T3.8** Halaman `/admin/quota`: pemakaian hari ini, sisa, reset (07:00 WIB).
-- [ ] **T3.9** Polling adaptif: hentikan poll live jika tidak ada laga `inprogress` dan kick-off terdekat > 30 menit.
+  Kode siap (adapter cache, kuota & rate limit Redis); tinggal membuat database Upstash dan mengisi env.
+- [x] **T3.4** Simpan penghitung kuota di Redis (bukan memori) agar konsisten antar instance.
+- [x] **T3.5** Banner "Kuota data hari ini habis, data mungkin tertunda" saat `remaining = 0`.
+- [x] **T3.6** Rate-limit 60 req/menit per IP di `/api/*` via Upstash Ratelimit; tolak `Sec-Fetch-Site: cross-site`; negative-cache 404 detail 10 menit (security-policies.md §7).
+- [x] **T3.7** CSP + header keamanan (security-policies.md §5): mulai `Report-Only` 1 minggu, lalu tegakkan.
+  Catatan: tanpa nonce (nonce mematikan PPR); mulai Report-Only, tegakkan dengan `CSP_MODE=enforce`.
+- [x] **T3.8** Halaman `/admin/quota`: pemakaian hari ini, sisa, reset (07:00 WIB).
+- [x] **T3.9** Polling adaptif: hentikan poll live jika tidak ada laga `inprogress` dan kick-off terdekat > 30 menit.
+  Catatan: poll turun ke 15 menit (bukan berhenti total) sebagai jaring pengaman.
 - [ ] **T3.10** Pantau 7 hari, sesuaikan TTL.
   ✔ 7 hari tanpa kuota habis.
 

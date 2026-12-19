@@ -77,4 +77,33 @@ describe("GET /api/match/[id]", () => {
     expect(res.status).toBe(404);
     expect((await res.json()).error.code).toBe("MATCH_LOCKED");
   });
+
+  it("404 diingat 10 menit: id yang sama tidak memanggil upstream lagi", async () => {
+    vi.stubEnv("SPORTSRC_MODE", "live");
+    vi.stubEnv("SPORTSRC_API_KEY", "kunci-uji-123");
+    resetEnvForTests();
+    let calls = 0;
+    server.use(
+      http.get(SPORTSRC_URL, () => {
+        calls += 1;
+        return HttpResponse.json({}, { status: 404 });
+      }),
+    );
+
+    expect((await get("tidak-ada")).status).toBe(404);
+    const again = await get("tidak-ada");
+    expect(again.status).toBe(404);
+    expect((await again.json()).error.code).toBe("MATCH_NOT_FOUND");
+    expect(calls).toBe(1);
+  });
+
+  it("request lintas situs ditolak 403", async () => {
+    const res = await GET(
+      new Request(`http://localhost/api/match/${LIVE_ID}`, {
+        headers: { "sec-fetch-site": "cross-site" },
+      }),
+      { params: Promise.resolve({ id: LIVE_ID }) },
+    );
+    expect(res.status).toBe(403);
+  });
 });
