@@ -20,7 +20,8 @@ Format: `- [ ]` belum · `- [x]` selesai. Setiap task punya kriteria selesai (�
   ✔ Ada ≥ 1 liga tidak terkunci dengan `has_stream: true`.
 - [x] **T0.4** Panggil `?type=detail&id=<id>` untuk satu laga; simpan ke `fixtures/detail.json`.
   ✔ `sources[]` berisi `embedUrl` dan `expiresAt`.
-- [ ] **T0.5** Buat `sandbox/test-embed.html` berisi `<iframe src="embedUrl" allow="fullscreen" allowfullscreen>` (tanpa `sandbox`), buka lewat server lokal (`npx serve`).
+- [x] **T0.5** Buat `sandbox/test-embed.html` berisi `<iframe src="embedUrl" allow="fullscreen" allowfullscreen>` (tanpa `sandbox`), buka lewat server lokal (`npx serve`).
+  ✔ Diuji 19 Des 2026 lewat aplikasi (mode live, `localhost`): stream jalan di Chrome dan Edge. Di panel browser bawaan aplikasi Claude tetap "Stream unavailable", meski server penyedia menyetujui channel.
   ✔ Stream tampil dan bisa diputar.
 - [x] **T0.6** Uji panggilan `fetch` langsung dari browser (cek CORS) dan catat header `X-RateLimit-*`.
   ✔ Hasil dicatat di bagian "Catatan temuan" di bawah.
@@ -179,4 +180,4 @@ Format: `- [ ]` belum · `- [x]` selesai. Setiap task punya kriteria selesai (�
 | Tanggal `date` | UTC (docs) → satu hari WIB = 2 tanggal UTC; sudah ditangani di `/api/matches` |
 | Liga terkunci | Banyak, termasuk Liga 1 Indonesia. Liga terkunci tetap `has_stream: true` → pakai `league.locked`, bukan `has_stream` |
 | Kompetisi Free yang terlihat | UCL, UEL, La Liga, Championship (pada hari uji) |
-| Uji embed di browser (T0.5) | _belum — lihat T0.5_ |
+| Uji embed di browser (T0.5) | Jalan di Chrome/Edge dari `localhost`; klik pertama membuka tab iklan, klik kedua memutar. Tidak jalan di panel browser aplikasi Claude. |
