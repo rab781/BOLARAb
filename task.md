@@ -133,9 +133,10 @@ Format: `- [ ]` belum · `- [x]` selesai. Setiap task punya kriteria selesai (�
 
 ## Fase 4 — Kenyamanan
 
-- [ ] **T4.1** `DateStrip` (kemarin, hari ini, +5 hari / −7 hari).
-- [ ] **T4.2** `app/jadwal/page.tsx` (status `upcoming` + tanggal).
-- [ ] **T4.3** `app/hasil/page.tsx` (status `finished` + tanggal).
+- [x] **T4.1** `DateStrip` (kemarin, hari ini, +5 hari / −7 hari).
+  Catatan: Jadwal = hari ini s.d. +5, Hasil = −7 s.d. hari ini (tanpa "Kemarin" di Jadwal karena laga kemarin tidak mungkin belum mulai). Tanggal di URL `?tanggal=YYYY-MM-DD`; hari ini tanpa parameter.
+- [x] **T4.2** `app/jadwal/page.tsx` (status `upcoming` + tanggal).
+- [x] **T4.3** `app/hasil/page.tsx` (status `finished` + tanggal).
 - [ ] **T4.4** Chip filter kompetisi; `app/liga/[slug]/page.tsx`.
 - [ ] **T4.5** Favorit tim & kompetisi (hook `useFavorites` + localStorage); halaman Favorit.
 - [ ] **T4.6** Ingat sumber stream terakhir per pengguna.
