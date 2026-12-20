@@ -6,6 +6,8 @@
 // setiap nilai baru ditulis balik (task.md T3.4). Dalam satu hari UTC sisa kuota hanya bisa turun,
 // jadi saat dua sumber berbeda, nilai terkecil yang dipakai.
 
+import { runInBackground } from "@/lib/background";
+
 const LOW_THRESHOLD = 100;
 const CRITICAL_THRESHOLD = 50;
 
@@ -39,7 +41,8 @@ export function recordRemaining(remaining: number, now: number = Date.now()) {
   if (!Number.isFinite(remaining)) return;
   state = { remaining: Math.max(0, Math.floor(remaining)), utcDay: utcDay(now) };
   const saved = state;
-  store?.save(saved).catch((error: unknown) => console.error("[quota] gagal menyimpan", error));
+  const shared = store;
+  if (shared) runInBackground("quota", () => shared.save(saved));
 }
 
 /** Pasang penyimpanan bersama (Redis). null = hanya memori. */

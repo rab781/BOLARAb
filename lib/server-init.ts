@@ -1,5 +1,8 @@
 import "server-only";
 
+import { after } from "next/server";
+
+import { configureBackground } from "@/lib/background";
 import { configureCache } from "@/lib/cache";
 import { createRedisQuotaStore, createRedisStore } from "@/lib/cache-redis";
 import { getEnv } from "@/lib/env";
@@ -17,6 +20,8 @@ let initialized = false;
 export function ensureServerInit() {
   if (initialized) return;
   const env = getEnv();
+  // Kerja di latar harus lewat after(): tanpa itu Vercel membekukannya setelah respons terkirim.
+  configureBackground((task) => after(task));
   // Garam HMAC IP: rahasia admin jika ada, agar hash tidak bisa dicocokkan ulang dengan daftar IP.
   const rateLimitSalt = env.ADMIN_TOKEN ?? env.CACHE_PREFIX;
 

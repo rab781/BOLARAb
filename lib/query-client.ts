@@ -6,8 +6,10 @@ export function makeQueryClient() {
   return new QueryClient({
     defaultOptions: {
       queries: {
-        // Data dibagi lewat cache server; refetch saat fokus jendela hanya membuang kuota.
-        refetchOnWindowFocus: false,
+        // Polling berhenti saat tab di latar. Saat kembali ke tab, data yang sudah melewati staleTime
+        // diambil ulang agar daftar laga tidak tertinggal; kuota aman karena dilayani cache server.
+        // Detail laga memakai staleTime Infinity sehingga tidak ikut diambil ulang.
+        refetchOnWindowFocus: true,
         retry: (failureCount, error) => !isPermanentError(error) && failureCount < 2,
       },
     },

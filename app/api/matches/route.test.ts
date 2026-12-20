@@ -39,11 +39,25 @@ describe("GET /api/matches", () => {
 
     expect(res.status).toBe(200);
     expect(res.headers.get("Cache-Control")).toBe(
-      "public, max-age=0, s-maxage=300, stale-while-revalidate=600",
+      "public, max-age=0, s-maxage=300, stale-while-revalidate=30",
     );
     expect(body.meta).toMatchObject({ stale: false, quotaLow: false });
     expect(body.data[0].league).toMatchObject({ name: "UEFA Champions League", isLocked: false });
     expect(body.data[0].matches[0]).toMatchObject({ id: LIVE_ID, status: "inprogress" });
+  });
+
+  it("CDN hanya menyimpan sisa masa segar; data basi tidak di-cache CDN", async () => {
+    await get("?status=live");
+
+    vi.setSystemTime(NOW.getTime() + 200_000); // 200 dtk kemudian: sisa segar 100 dtk
+    expect((await get("?status=live")).headers.get("Cache-Control")).toBe(
+      "public, max-age=0, s-maxage=100, stale-while-revalidate=30",
+    );
+
+    vi.setSystemTime(NOW.getTime() + 301_000); // lewat TTL: disajikan basi, pembaruan di latar
+    const stale = await get("?status=live");
+    expect((await stale.json()).meta.stale).toBe(true);
+    expect(stale.headers.get("Cache-Control")).toBe("no-store");
   });
 
   it("jadwal hari WIB: laga 19:00–20:00 UTC tanggal 9 masuk tanggal 10 WIB", async () => {
