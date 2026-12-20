@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { cn } from "@/lib/cn";
 import type { LeagueGroup as LeagueGroupData } from "@/lib/types";
 import { MatchCard } from "@/components/match/MatchCard";
@@ -5,9 +7,11 @@ import { MatchCard } from "@/components/match/MatchCard";
 type LeagueGroupProps = {
   group: LeagueGroupData;
   now: number;
+  /** false di halaman liga itu sendiri. */
+  linkLeague?: boolean;
 };
 
-export function LeagueGroup({ group, now }: LeagueGroupProps) {
+export function LeagueGroup({ group, now, linkLeague = true }: LeagueGroupProps) {
   const { league, matches } = group;
   const headingId = `league-${league.slug}`;
 
@@ -25,7 +29,16 @@ export function LeagueGroup({ group, now }: LeagueGroupProps) {
           <img src={league.logo} alt="" loading="lazy" className="size-5 object-contain" />
         )}
         <h3 id={headingId} className="min-w-0 truncate text-sm font-semibold">
-          {league.name}
+          {linkLeague ? (
+            <Link
+              href={`/liga/${league.slug}`}
+              className="underline-offset-2 hover:underline focus-visible:underline"
+            >
+              {league.name}
+            </Link>
+          ) : (
+            league.name
+          )}
         </h3>
         {league.country && <span className="truncate text-xs text-muted">{league.country}</span>}
         {league.isLocked && (

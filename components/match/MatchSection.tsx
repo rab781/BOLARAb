@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import type { UseQueryResult } from "@tanstack/react-query";
 
 import type { ApiResult } from "@/lib/api-client";
+import { filterByLeague } from "@/lib/league-filter";
 import { sortLeagueGroups, visibleLeagueGroups } from "@/lib/league-order";
 import type { LeagueGroup as LeagueGroupData } from "@/lib/types";
 import { LeagueGroup } from "@/components/match/LeagueGroup";
@@ -20,6 +21,10 @@ type MatchSectionProps = {
   /** Isi saat tidak ada laga sama sekali. */
   emptyTitle: string;
   emptyDetail?: ReactNode;
+  /** Hanya tampilkan satu kompetisi (filter Jadwal/Hasil, halaman liga). */
+  leagueSlug?: string | null;
+  /** false di halaman liga: nama liga tidak perlu jadi link ke dirinya sendiri. */
+  linkLeagues?: boolean;
 };
 
 /** Satu daftar laga per kompetisi dengan state wajib: memuat, kosong, error (design.md §6.7). */
@@ -30,9 +35,11 @@ export function MatchSection({
   showLocked,
   emptyTitle,
   emptyDetail,
+  leagueSlug = null,
+  linkLeagues = true,
 }: MatchSectionProps) {
   const headingId = `section-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
-  const groups = query.data ? sortLeagueGroups(query.data.data) : [];
+  const groups = query.data ? sortLeagueGroups(filterByLeague(query.data.data, leagueSlug)) : [];
   const visible = visibleLeagueGroups(groups, showLocked);
   const hiddenCount = groups.length - visible.length;
 
@@ -70,7 +77,7 @@ export function MatchSection({
       )}
 
       {visible.map((group) => (
-        <LeagueGroup key={group.league.slug} group={group} now={now} />
+        <LeagueGroup key={group.league.slug} group={group} now={now} linkLeague={linkLeagues} />
       ))}
     </section>
   );

@@ -5,27 +5,31 @@ import Link from "next/link";
 
 import { cn } from "@/lib/cn";
 import type { StripDay } from "@/lib/date-strip";
+import { centerInScroller } from "@/lib/scroll";
 import { Skeleton } from "@/components/ui/Skeleton";
 
 type DateStripProps = {
   days: StripDay[];
   selected: string;
-  today: string;
-  /** Path halaman ini, mis. "/jadwal". Hari ini tanpa ?tanggal agar URL tetap bersih. */
-  basePath: string;
+  /** URL untuk satu hari; hari ini tanpa ?tanggal agar URL tetap bersih. */
+  hrefFor: (date: string) => string;
 };
 
 /** Pilih hari untuk Jadwal/Hasil (design.md §6.5). Tanggal disimpan di URL. */
-export function DateStrip({ days, selected, today, basePath }: DateStripProps) {
+export function DateStrip({ days, selected, hrefFor }: DateStripProps) {
   const selectedRef = useRef<HTMLAnchorElement>(null);
 
   // Di layar sempit strip bisa digulir: pastikan hari terpilih terlihat.
   useEffect(() => {
-    selectedRef.current?.scrollIntoView({ block: "nearest", inline: "center" });
+    centerInScroller(selectedRef.current);
   }, [selected]);
 
   return (
-    <nav aria-label="Pilih tanggal" className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden">
+    <nav
+      aria-label="Pilih tanggal"
+      data-scroller
+      className="relative -mx-4 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden"
+    >
       <ul className="flex gap-2">
         {days.map((day) => {
           const isSelected = day.date === selected;
@@ -33,7 +37,7 @@ export function DateStrip({ days, selected, today, basePath }: DateStripProps) {
             <li key={day.date} className="shrink-0">
               <Link
                 ref={isSelected ? selectedRef : undefined}
-                href={day.date === today ? basePath : `${basePath}?tanggal=${day.date}`}
+                href={hrefFor(day.date)}
                 scroll={false}
                 aria-current={isSelected ? "date" : undefined}
                 aria-label={day.fullLabel}
