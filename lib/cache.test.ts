@@ -24,7 +24,12 @@ describe("cached()", () => {
     vi.advanceTimersByTime(59_000);
     const result = await cached("k", 60, fetcher);
 
-    expect(result).toEqual({ value: "nilai", stale: false, cachedAt: "2026-12-09T12:00:00.000Z" });
+    expect(result).toEqual({
+      value: "nilai",
+      stale: false,
+      cachedAt: "2026-12-09T12:00:00.000Z",
+      freshUntil: Date.parse("2026-12-09T12:01:00.000Z"),
+    });
     expect(fetcher).toHaveBeenCalledTimes(1);
   });
 
