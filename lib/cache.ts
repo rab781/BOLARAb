@@ -32,6 +32,12 @@ export type CachedResult<T> = {
 export type CachedOptions = {
   /** false = jangan panggil upstream (rem kuota); sajikan cache apa adanya. */
   allowFetch?: boolean;
+  /**
+   * true (bawaan): data basi langsung disajikan, pembaruan berjalan di latar.
+   * false: tunggu data baru; data basi hanya dipakai bila pembaruan gagal atau kuota habis.
+   * Untuk data yang tidak berguna setelah lewat waktu, mis. link stream yang kedaluwarsa.
+   */
+  serveStale?: boolean;
 };
 
 type Ttl<T> = number | ((value: T) => number);
@@ -80,6 +86,13 @@ export async function cached<T>(
   if (entry && entry.freshUntil > now) return toResult(entry, false);
 
   if (entry) {
+    if (allowFetch && options.serveStale === false) {
+      try {
+        return toResult(await refresh(fullKey, ttlSeconds, fetcher), false);
+      } catch {
+        return toResult(entry, true); // upstream gagal: data lama lebih baik daripada error
+      }
+    }
     if (allowFetch) {
       // Perbarui di latar; kegagalan diabaikan karena data lama masih bisa disajikan.
       refresh(fullKey, ttlSeconds, fetcher).catch(() => undefined);

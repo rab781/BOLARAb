@@ -42,7 +42,8 @@ export async function GET(request: Request, ctx: RouteContext<"/api/match/[id]">
           embedHosts: env.EMBED_HOSTS,
           imageHosts: env.IMAGE_HOSTS,
         }),
-      { allowFetch: canCallUpstream("detail") },
+      // Link stream basi tidak bisa diputar: tunggu link baru, jangan sajikan yang lama dulu.
+      { allowFetch: canCallUpstream("detail"), serveStale: false },
     );
 
     // no-store: link stream hanya berlaku ±5 menit. Cache CDN (apalagi stale-while-revalidate)

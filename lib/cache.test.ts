@@ -55,6 +55,26 @@ describe("cached()", () => {
     expect(second.value).toBe("lama");
   });
 
+  it("serveStale=false menunggu data baru setelah TTL lewat", async () => {
+    const fetcher = vi.fn().mockResolvedValueOnce("lama").mockResolvedValueOnce("baru");
+    await cached("k", 60, fetcher);
+    vi.advanceTimersByTime(61_000);
+
+    const result = await cached("k", 60, fetcher, { serveStale: false });
+
+    expect(result).toMatchObject({ value: "baru", stale: false });
+  });
+
+  it("serveStale=false memakai data lama bila pembaruan gagal", async () => {
+    const fetcher = vi.fn().mockResolvedValueOnce("lama").mockRejectedValueOnce(new Error("mati"));
+    await cached("k", 60, fetcher);
+    vi.advanceTimersByTime(61_000);
+
+    const result = await cached("k", 60, fetcher, { serveStale: false });
+
+    expect(result).toMatchObject({ value: "lama", stale: true });
+  });
+
   it("meneruskan error fetcher jika belum ada cache", async () => {
     await expect(cached("k", 60, () => Promise.reject(new Error("mati")))).rejects.toThrow("mati");
   });
