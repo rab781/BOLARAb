@@ -1,7 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
 
 // E2E memakai SPORTSRC_MODE=fixtures: nol panggilan upstream (testing-standards.md §6).
-const PORT = 3100;
+// E2E_PORT: pakai port lain bila 3100 sudah dipakai program lain di mesin ini.
+const PORT = Number(process.env.E2E_PORT ?? 3100);
 
 // Lokal: pakai Microsoft Edge yang sudah terpasang (unduhan browser Playwright bisa gagal di
 // jaringan tertentu). CI: browser bawaan Playwright. Set PW_BUNDLED=1 untuk memaksa bawaan.

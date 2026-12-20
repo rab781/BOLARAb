@@ -137,7 +137,8 @@ Format: `- [ ]` belum · `- [x]` selesai. Setiap task punya kriteria selesai (�
   Catatan: Jadwal = hari ini s.d. +5, Hasil = −7 s.d. hari ini (tanpa "Kemarin" di Jadwal karena laga kemarin tidak mungkin belum mulai). Tanggal di URL `?tanggal=YYYY-MM-DD`; hari ini tanpa parameter.
 - [x] **T4.2** `app/jadwal/page.tsx` (status `upcoming` + tanggal).
 - [x] **T4.3** `app/hasil/page.tsx` (status `finished` + tanggal).
-- [ ] **T4.4** Chip filter kompetisi; `app/liga/[slug]/page.tsx`.
+- [x] **T4.4** Chip filter kompetisi; `app/liga/[slug]/page.tsx`.
+  - Filter di Jadwal/Hasil tersimpan di URL (`?liga=`), ikut saat ganti tanggal. Nama liga di daftar membuka `/liga/[slug]` (live, sisa jadwal, dan hasil hari ini).
 - [ ] **T4.5** Favorit tim & kompetisi (hook `useFavorites` + localStorage); halaman Favorit.
 - [ ] **T4.6** Ingat sumber stream terakhir per pengguna.
 - [ ] **T4.7** Desktop: mode teater + panel laga live lain di samping player.

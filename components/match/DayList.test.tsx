@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -42,7 +42,7 @@ function mockMatches() {
 beforeEach(() => {
   // Sabtu 19 Des 2026, 14:00 WIB. Hanya Date yang dipalsukan agar timer react-query tetap jalan.
   vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-19T07:00:00Z") });
-  scrollIntoViewMock.mockClear();
+  scrollToMock.mockClear();
 });
 afterEach(() => {
   vi.useRealTimers();
@@ -50,8 +50,9 @@ afterEach(() => {
   navigation.pathname = "/jadwal";
 });
 
-const scrollIntoViewMock = vi.fn();
-Element.prototype.scrollIntoView = scrollIntoViewMock;
+// Strip hanya menggulir dirinya sendiri (bukan scrollIntoView, yang ikut menggeser halaman di HP).
+const scrollToMock = vi.fn();
+HTMLElement.prototype.scrollTo = scrollToMock as unknown as HTMLElement["scrollTo"];
 
 describe("DayList", () => {
   it("tanpa ?tanggal menampilkan hari ini dan tidak mengirim date", async () => {
@@ -88,7 +89,7 @@ describe("DayList", () => {
     );
     await screen.findByText("La Liga");
     expect(requested).toEqual(["2026-12-21"]);
-    expect(scrollIntoViewMock).toHaveBeenCalled();
+    expect(scrollToMock).toHaveBeenCalled();
   });
 
   it("hasil: 8 hari ke belakang; tanggal di luar rentang kembali ke hari ini", async () => {
@@ -101,5 +102,64 @@ describe("DayList", () => {
     const nav = screen.getByRole("navigation", { name: "Pilih tanggal" });
     expect(nav.querySelectorAll("a")).toHaveLength(8);
     expect(screen.getByRole("link", { name: "Jumat, 18 Desember" })).toHaveTextContent("Kemarin");
+  });
+
+  it("filter kompetisi: ?liga menyaring daftar dan dipertahankan saat ganti tanggal", async () => {
+    navigation.search = "tanggal=2026-12-21&liga=spain-la-liga";
+    server.use(
+      http.get("*/api/matches", () =>
+        HttpResponse.json({
+          data: [
+            { league, matches: [makeMatch({ id: "1" })] },
+            {
+              league: { ...league, slug: "italy-serie-a", name: "Serie A", country: "Italy" },
+              matches: [makeMatch({ id: "2", title: "Inter vs Milan" }), makeMatch({ id: "3" })],
+            },
+          ],
+          meta,
+        }),
+      ),
+    );
+    renderWithQuery(<DayList status="upcoming" />);
+
+    const filter = await screen.findByRole("navigation", { name: "Pilih kompetisi" });
+    const chips = within(filter);
+    const laLiga = chips.getByRole("link", { name: /^La Liga/ });
+    expect(laLiga).toHaveAttribute("aria-current", "true");
+    expect(chips.getByRole("link", { name: /^Serie A/ })).toHaveTextContent("Serie A, 2 laga");
+    // Chip lain mempertahankan tanggal; "Semua" menghapus filter.
+    expect(chips.getByRole("link", { name: /^Serie A/ })).toHaveAttribute(
+      "href",
+      "/jadwal?tanggal=2026-12-21&liga=italy-serie-a",
+    );
+    expect(chips.getByRole("link", { name: "Semua" })).toHaveAttribute(
+      "href",
+      "/jadwal?tanggal=2026-12-21",
+    );
+    expect(filter).toBeVisible();
+    // Strip tanggal mempertahankan filter.
+    expect(screen.getByRole("link", { name: "Sabtu, 19 Desember" })).toHaveAttribute(
+      "href",
+      "/jadwal?liga=spain-la-liga",
+    );
+    // Hanya grup La Liga yang tampil.
+    expect(screen.getByRole("heading", { name: "La Liga" })).toBeVisible();
+    expect(screen.queryByRole("heading", { name: "Serie A" })).not.toBeInTheDocument();
+  });
+
+  it("filter ke liga yang tidak bermain hari itu: chip tetap ada dan ada jalan keluar", async () => {
+    navigation.search = "liga=england-premier-league";
+    mockMatches();
+    renderWithQuery(<DayList status="upcoming" />);
+
+    expect(await screen.findByRole("link", { name: "England Premier League" })).toHaveAttribute(
+      "aria-current",
+      "true",
+    );
+    expect(screen.getByText(/Filter aktif: England Premier League/)).toBeVisible();
+    expect(screen.getByRole("link", { name: "Lihat semua kompetisi" })).toHaveAttribute(
+      "href",
+      "/jadwal",
+    );
   });
 });
