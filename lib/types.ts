@@ -51,6 +51,8 @@ export type LeagueGroup = {
 export type StreamSource = {
   id: string;
   label: string;
+  /** Nama penyedia dari SportSRC; tetap sama antar laga, tidak seperti nomor di label. */
+  provider: string | null;
   embedUrl: string;
   hd: boolean;
   language: string | null;
