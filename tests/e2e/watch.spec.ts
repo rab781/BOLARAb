@@ -18,6 +18,10 @@ test("iframe tampil dan ganti sumber mengubah src", async ({ page }) => {
 
   await page.getByRole("button", { name: "Stream bermasalah? Coba sumber lain" }).click();
   await expect(frame).toHaveAttribute("src", /source=capo/);
+
+  // Pilihan terakhir diingat setelah halaman dimuat ulang.
+  await page.reload();
+  await expect(frame).toHaveAttribute("src", /source=capo/);
 });
 
 test("laga tanpa sumber menampilkan countdown", async ({ page }) => {

@@ -2,7 +2,7 @@
 import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 
 import type { LeagueGroup, MatchDetail } from "@/lib/types";
 import { WatchView } from "@/components/player/WatchView";
@@ -22,7 +22,33 @@ function mockApi(detail: MatchDetail | Response, live: LeagueGroup[] = []) {
   );
 }
 
+beforeEach(() => window.localStorage.clear());
+
 describe("WatchView", () => {
+  it("mengingat penyedia terakhir untuk laga berikutnya, walau nomornya berbeda", async () => {
+    const lola = makeSource({ id: "a", label: "Stream 1", provider: "lola" });
+    const ppv = makeSource({ id: "b", label: "Stream 2", provider: "PPV" });
+    const capo = makeSource({ id: "c", label: "Stream 3", provider: "capo" });
+    const detail = { kickoff: inMinutes(-30), sourcesExpireAt: inMinutes(5) };
+
+    mockApi(makeMatchDetail({ ...detail, sources: [lola, ppv, capo] }));
+    const first = renderWithQuery(<WatchView id="1001" />);
+    await userEvent.click(await screen.findByRole("button", { name: /stream 3/i }));
+    first.unmount();
+
+    mockApi(
+      makeMatchDetail({ ...detail, sources: [lola, { ...capo, id: "d", label: "Stream 2" }] }),
+    );
+    const second = renderWithQuery(<WatchView id="1002" />);
+    expect(await screen.findByTitle("Stream Stream 2")).toBeInTheDocument();
+    second.unmount();
+
+    // Penyedia pilihan tidak ada di laga ini: kembali ke sumber bawaan.
+    mockApi(makeMatchDetail({ ...detail, sources: [lola, ppv] }));
+    renderWithQuery(<WatchView id="1003" />);
+    expect(await screen.findByTitle("Stream Stream 1")).toBeInTheDocument();
+  });
+
   it("memutar sumber HD pertama dan bisa pindah ke sumber lain", async () => {
     mockApi(
       makeMatchDetail({

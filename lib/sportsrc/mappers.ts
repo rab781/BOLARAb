@@ -174,6 +174,7 @@ export function toMatchDetail(
     sources.push({
       id: `${source.id}-${number}`,
       label: `Stream ${number}`,
+      provider: text(source.source),
       embedUrl,
       hd: source.hd === true,
       language: sourceLanguage(source.language),

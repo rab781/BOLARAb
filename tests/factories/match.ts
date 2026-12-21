@@ -21,6 +21,7 @@ export function makeSource(overrides: Partial<StreamSource> = {}): StreamSource 
   return {
     id: "hdtv-1",
     label: "Stream 1",
+    provider: "hdtv",
     embedUrl: "https://embed.test/?id=1001&source=hdtv",
     hd: true,
     language: "English",

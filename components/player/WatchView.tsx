@@ -4,6 +4,11 @@ import { useCallback, useState } from "react";
 import Link from "next/link";
 
 import { ApiError, isQuotaExhaustedIn } from "@/lib/api-client";
+import {
+  preferredSourceId,
+  readPreferredProvider,
+  savePreferredProvider,
+} from "@/lib/preferred-source";
 import type { LeagueGroup, MatchDetail } from "@/lib/types";
 import { useMatchDetail } from "@/hooks/useMatchDetail";
 import { useMatches } from "@/hooks/useMatches";
@@ -41,6 +46,9 @@ export function WatchView({ id }: WatchViewProps) {
   const isOver = detail?.status === "finished";
   const live = useMatches("live", undefined, { enabled: hasKickedOff && !isOver });
   const [chosenId, setChosenId] = useState<string | null>(null);
+  // Dibaca sekali: pilihan di tab lain tidak boleh mengganti stream yang sedang diputar di sini.
+  // Aman saat hydrate karena sumber baru tampil setelah detail dimuat di browser.
+  const [preferredProvider] = useState(readPreferredProvider);
 
   const { refetch } = detailQuery;
   const handleExpired = useCallback(() => void refetch(), [refetch]);
@@ -78,9 +86,15 @@ export function WatchView({ id }: WatchViewProps) {
   const selectedId =
     chosenId && sources.some((source) => source.id === chosenId)
       ? chosenId
-      : defaultSourceId(sources);
+      : (preferredSourceId(sources, preferredProvider) ?? defaultSourceId(sources));
   const selected = sources.find((source) => source.id === selectedId);
   const nextId = selectedId ? nextSourceId(sources, selectedId) : null;
+
+  const chooseSource = (sourceId: string) => {
+    setChosenId(sourceId);
+    const provider = sources.find((source) => source.id === sourceId)?.provider;
+    if (provider) savePreferredProvider(provider);
+  };
 
   return (
     <div className="flex flex-col gap-5">
@@ -101,14 +115,14 @@ export function WatchView({ id }: WatchViewProps) {
             {nextId && (
               <button
                 type="button"
-                onClick={() => setChosenId(nextId)}
+                onClick={() => chooseSource(nextId)}
                 className="min-h-11 text-sm font-medium text-accent underline-offset-4 hover:underline"
               >
                 Stream bermasalah? Coba sumber lain
               </button>
             )}
           </div>
-          <SourcePicker sources={sources} selectedId={selected.id} onSelect={setChosenId} />
+          <SourcePicker sources={sources} selectedId={selected.id} onSelect={chooseSource} />
         </div>
       ) : (
         <NoStream match={match} now={now} isChecking={detailQuery.isFetching} />

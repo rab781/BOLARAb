@@ -140,7 +140,8 @@ Format: `- [ ]` belum Â· `- [x]` selesai. Setiap task punya kriteria selesai (âœ
 - [x] **T4.4** Chip filter kompetisi; `app/liga/[slug]/page.tsx`.
   - Filter di Jadwal/Hasil tersimpan di URL (`?liga=`), ikut saat ganti tanggal. Nama liga di daftar membuka `/liga/[slug]` (live, sisa jadwal, dan hasil hari ini).
 - [ ] **T4.5** Favorit tim & kompetisi (hook `useFavorites` + localStorage); halaman Favorit.
-- [ ] **T4.6** Ingat sumber stream terakhir per pengguna.
+- [x] **T4.6** Ingat sumber stream terakhir per pengguna.
+  - Disimpan di `localStorage` sebagai nama penyedia (`provider`), bukan nomor stream, karena nomornya berbeda di tiap laga.
 - [ ] **T4.7** Desktop: mode teater + panel laga live lain di samping player.
 
 ---
