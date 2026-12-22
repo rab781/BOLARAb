@@ -1,6 +1,5 @@
-import { expect, test } from "@playwright/test";
-
 import { stubEmbeds } from "./helpers";
+import { expect, test } from "./test";
 
 test("beranda menampilkan laga live lalu Tonton membuka halaman laga", async ({ page }) => {
   await stubEmbeds(page);

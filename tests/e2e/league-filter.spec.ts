@@ -1,4 +1,4 @@
-import { expect, type Page, test } from "@playwright/test";
+import { expect, type Page, test } from "./test";
 
 // Laga jadwal di fixtures jatuh pukul 19:00–20:00 UTC hari berjalan = tanggal UTC besok di WIB.
 // Buka tanggal itu agar daftar selalu berisi beberapa liga, jam berapa pun tes dijalankan.

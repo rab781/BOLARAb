@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./test";
 
 test("strip tanggal Jadwal: pilih besok, tanggal masuk URL, Back kembali ke hari ini", async ({
   page,

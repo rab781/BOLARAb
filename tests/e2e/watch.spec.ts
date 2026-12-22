@@ -1,8 +1,7 @@
-import { expect, test } from "@playwright/test";
-
 import { LIVE_ID, LOCKED_LIVE_ID, UPCOMING_ID } from "@/tests/fixture-ids";
 
 import { stubEmbeds } from "./helpers";
+import { expect, test } from "./test";
 
 test("iframe tampil dan ganti sumber mengubah src", async ({ page }) => {
   await stubEmbeds(page);

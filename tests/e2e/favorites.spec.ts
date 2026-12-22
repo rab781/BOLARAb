@@ -1,6 +1,5 @@
-import { expect, test } from "@playwright/test";
-
 import { stubEmbeds } from "./helpers";
+import { expect, test } from "./test";
 
 test("cari tim di Favorit, laganya tampil dan tetap ada setelah dimuat ulang", async ({ page }) => {
   await page.goto("/favorit");
