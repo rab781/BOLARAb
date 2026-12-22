@@ -32,9 +32,30 @@ describe("sortLeagueGroups", () => {
   it("menaruh kompetisi favorit paling atas", () => {
     const sorted = sortLeagueGroups(
       [group("world-uefa-champions-league", "UCL"), group("england-championship", "Championship")],
-      new Set(["england-championship"]),
+      { leagues: new Set(["england-championship"]), teams: new Set() },
     );
     expect(sorted[0]?.league.slug).toBe("england-championship");
+  });
+
+  it("menaikkan laga tim favorit, dan kompetisinya di bawah kompetisi favorit", () => {
+    const como = { ...makeMatch().home, name: "Como" };
+    const sorted = sortLeagueGroups(
+      [
+        group("world-uefa-champions-league", "UCL"),
+        {
+          ...group("italy-serie-a", "Serie A"),
+          matches: [makeMatch({ id: "lain" }), makeMatch({ id: "como", away: como })],
+        },
+        group("england-championship", "Championship"),
+      ],
+      { leagues: new Set(["england-championship"]), teams: new Set(["como"]) },
+    );
+    expect(sorted.map((g) => g.league.slug)).toEqual([
+      "england-championship",
+      "italy-serie-a",
+      "world-uefa-champions-league",
+    ]);
+    expect(sorted[1]?.matches.map((match) => match.id)).toEqual(["como", "lain"]);
   });
 });
 

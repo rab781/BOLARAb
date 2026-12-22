@@ -6,7 +6,7 @@ import { cn } from "@/lib/cn";
 import type { Team } from "@/lib/types";
 
 type TeamBadgeProps = {
-  team: Team;
+  team: Pick<Team, "name" | "code" | "badge">;
   size?: "sm" | "lg";
 };
 

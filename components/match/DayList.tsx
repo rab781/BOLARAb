@@ -15,6 +15,7 @@ import {
   resolveLeagueParam,
 } from "@/lib/league-filter";
 import { todayIn } from "@/lib/time";
+import { useFavorites } from "@/hooks/useFavorites";
 import { useKnownLeague } from "@/hooks/useKnownLeague";
 import { useMatches } from "@/hooks/useMatches";
 import { useNow } from "@/hooks/useNow";
@@ -35,6 +36,7 @@ type DayListProps = {
 export function DayList({ status }: DayListProps) {
   const [showLocked, setShowLocked] = useState(false);
   const now = useNow(30_000);
+  const { sets: favoriteSets } = useFavorites();
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const param = searchParams.get(DATE_PARAM);
@@ -61,7 +63,7 @@ export function DayList({ status }: DayListProps) {
     listHref(pathname, { [DATE_PARAM]: dateParam, [LEAGUE_PARAM]: slug });
 
   const groups = query.data?.data;
-  const options = groups ? leagueOptions(groups, showLocked) : [];
+  const options = groups ? leagueOptions(groups, showLocked, favoriteSets) : [];
   const knownLeague = useKnownLeague(leagueSlug, [groups]);
   const leagueName = leagueSlug ? (knownLeague?.name ?? nameFromSlug(leagueSlug)) : null;
 
