@@ -1,3 +1,4 @@
+import type { FavoriteSets } from "@/lib/favorites";
 import { sortLeagueGroups, visibleLeagueGroups } from "@/lib/league-order";
 import type { League, LeagueGroup } from "@/lib/types";
 
@@ -23,13 +24,19 @@ export type LeagueOption = {
 };
 
 /** Kompetisi yang tampil di daftar (urutan sama dengan daftar laga), untuk chip filter. */
-export function leagueOptions(groups: LeagueGroup[], showLocked: boolean): LeagueOption[] {
-  return visibleLeagueGroups(sortLeagueGroups(groups), showLocked).map(({ league, matches }) => ({
-    slug: league.slug,
-    name: league.name,
-    logo: league.logo,
-    count: matches.length,
-  }));
+export function leagueOptions(
+  groups: LeagueGroup[],
+  showLocked: boolean,
+  favorites?: FavoriteSets,
+): LeagueOption[] {
+  return visibleLeagueGroups(sortLeagueGroups(groups, favorites), showLocked).map(
+    ({ league, matches }) => ({
+      slug: league.slug,
+      name: league.name,
+      logo: league.logo,
+      count: matches.length,
+    }),
+  );
 }
 
 export function filterByLeague(groups: LeagueGroup[], slug: string | null): LeagueGroup[] {

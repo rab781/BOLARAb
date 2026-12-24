@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { countdown, formatKickoff } from "@/lib/time";
 import type { Match, Team } from "@/lib/types";
+import { StarIcon } from "@/components/match/FavoriteButton";
 import { LiveBadge } from "@/components/match/LiveBadge";
 import { TeamBadge } from "@/components/match/TeamBadge";
 
@@ -9,11 +10,12 @@ type MatchCardProps = {
   match: Match;
   /** Waktu sekarang (ms) dari induk, agar semua kartu berbagi satu jam. */
   now: number;
+  isFavoriteTeam?: (name: string) => boolean;
 };
 
 const COUNTDOWN_LIMIT_MS = 60 * 60_000;
 
-export function MatchCard({ match, now }: MatchCardProps) {
+export function MatchCard({ match, now, isFavoriteTeam }: MatchCardProps) {
   const isLive = match.status === "inprogress";
   const isFinished = match.status === "finished";
   const isUpcoming = !isLive && !isFinished;
@@ -29,8 +31,18 @@ export function MatchCard({ match, now }: MatchCardProps) {
       className="flex items-center gap-3 px-3 py-2.5"
     >
       <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-        <TeamRow team={match.home} score={match.score.home} showScore={showScore} />
-        <TeamRow team={match.away} score={match.score.away} showScore={showScore} />
+        <TeamRow
+          team={match.home}
+          score={match.score.home}
+          showScore={showScore}
+          isFavorite={isFavoriteTeam?.(match.home.name)}
+        />
+        <TeamRow
+          team={match.away}
+          score={match.score.away}
+          showScore={showScore}
+          isFavorite={isFavoriteTeam?.(match.away.name)}
+        />
       </div>
 
       <div className="flex w-24 shrink-0 flex-col items-end gap-1.5 text-sm">
@@ -68,9 +80,10 @@ type TeamRowProps = {
   team: Team;
   score: number | null;
   showScore: boolean;
+  isFavorite?: boolean;
 };
 
-function TeamRow({ team, score, showScore }: TeamRowProps) {
+function TeamRow({ team, score, showScore, isFavorite = false }: TeamRowProps) {
   return (
     <div className="flex items-center gap-2.5">
       <span
@@ -80,7 +93,15 @@ function TeamRow({ team, score, showScore }: TeamRowProps) {
         style={team.color ? { backgroundColor: team.color } : undefined}
       />
       <TeamBadge team={team} />
-      <span className="min-w-0 flex-1 truncate">{team.name}</span>
+      <span className="flex min-w-0 flex-1 items-center gap-1.5">
+        <span className="truncate">{team.name}</span>
+        {isFavorite && (
+          <>
+            <StarIcon isFilled className="size-3.5 shrink-0 text-accent" />
+            <span className="sr-only">(favorit)</span>
+          </>
+        )}
+      </span>
       {showScore && (
         <span className="font-score text-xl leading-none font-semibold tabular-nums">
           {score ?? "–"}

@@ -4,9 +4,11 @@ import Link from "next/link";
 
 import { isQuotaExhaustedIn } from "@/lib/api-client";
 import { LEAGUE_PARAM, listHref, nameFromSlug, resolveLeagueParam } from "@/lib/league-filter";
+import { useFavorites } from "@/hooks/useFavorites";
 import { useKnownLeague } from "@/hooks/useKnownLeague";
 import { useMatches } from "@/hooks/useMatches";
 import { useNow } from "@/hooks/useNow";
+import { FavoriteButton } from "@/components/match/FavoriteButton";
 import { MatchSection } from "@/components/match/MatchSection";
 import { EmptyState } from "@/components/states/EmptyState";
 import { QuotaBanner } from "@/components/states/QuotaBanner";
@@ -23,6 +25,7 @@ type LeagueViewProps = {
 export function LeagueView({ slug: rawSlug }: LeagueViewProps) {
   const slug = resolveLeagueParam(decodeURIComponent(rawSlug));
   const now = useNow(30_000);
+  const { isFavoriteLeague, toggleLeague } = useFavorites();
   const live = useMatches("live", undefined, { enabled: slug !== null });
   const upcoming = useMatches("upcoming", undefined, { enabled: slug !== null });
   const finished = useMatches("finished", undefined, { enabled: slug !== null });
@@ -56,6 +59,19 @@ export function LeagueView({ slug: rawSlug }: LeagueViewProps) {
           <h1 className="truncate text-2xl font-bold">{name}</h1>
           {league?.country && <p className="text-sm text-muted">{league.country}</p>}
         </div>
+        <FavoriteButton
+          name={name}
+          isFavorite={isFavoriteLeague(slug)}
+          onToggle={() =>
+            toggleLeague({
+              slug,
+              name,
+              country: league?.country ?? null,
+              logo: league?.logo ?? null,
+            })
+          }
+          className="-mr-2 ml-auto"
+        />
       </header>
 
       {league?.isLocked && (

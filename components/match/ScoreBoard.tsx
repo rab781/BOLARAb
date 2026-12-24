@@ -1,5 +1,9 @@
+"use client";
+
 import { formatKickoff } from "@/lib/time";
 import type { MatchDetail, Team } from "@/lib/types";
+import { useFavorites } from "@/hooks/useFavorites";
+import { FavoriteButton } from "@/components/match/FavoriteButton";
 import { LiveBadge } from "@/components/match/LiveBadge";
 import { TeamBadge } from "@/components/match/TeamBadge";
 
@@ -26,7 +30,7 @@ export function ScoreBoard({ match }: ScoreBoardProps) {
         {match.league.round && <span className="ml-2">{match.league.round}</span>}
       </p>
 
-      <div className="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-3">
+      <div className="grid w-full grid-cols-[1fr_auto_1fr] items-start gap-3">
         <TeamSide team={match.home} />
         <div className="flex flex-col items-center gap-1">
           {hasScore ? (
@@ -54,12 +58,19 @@ export function ScoreBoard({ match }: ScoreBoardProps) {
 }
 
 function TeamSide({ team }: { team: Team }) {
+  const { isFavoriteTeam, toggleTeam } = useFavorites();
   return (
     <div className="flex min-w-0 flex-col items-center gap-2 text-center">
       <TeamBadge team={team} size="lg" />
       <p className="w-full text-sm leading-tight font-semibold text-balance sm:text-base">
         {team.name}
       </p>
+      <FavoriteButton
+        name={team.name}
+        isFavorite={isFavoriteTeam(team.name)}
+        onToggle={() => toggleTeam(team)}
+        className="-mt-2"
+      />
     </div>
   );
 }

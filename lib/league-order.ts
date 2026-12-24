@@ -1,6 +1,7 @@
-import type { LeagueGroup } from "@/lib/types";
+import { type FavoriteSets, hasFavoriteTeam, NO_FAVORITE_SETS } from "@/lib/favorites";
+import type { LeagueGroup, Match } from "@/lib/types";
 
-// design.md §6.2: kompetisi favorit → Liga Champions → 5 liga top → lainnya.
+// design.md §6.2 & §6.6: kompetisi favorit → kompetisi yang memuat tim favorit → Liga Champions → 5 liga top → lainnya.
 // Slug = slugify(`${country} ${name}`) dari mapper; nama saja tidak unik
 // (mis. "Premier League" juga ada di negara lain).
 export const PRIORITY_LEAGUE_SLUGS = [
@@ -12,21 +13,33 @@ export const PRIORITY_LEAGUE_SLUGS = [
   "france-ligue-1",
 ] as const;
 
-function rank(slug: string, favoriteSlugs: ReadonlySet<string>): number {
-  if (favoriteSlugs.has(slug)) return -1;
+function rank({ league: { slug }, matches }: LeagueGroup, favorites: FavoriteSets): number {
+  if (favorites.leagues.has(slug)) return -2;
+  if (matches.some((match) => hasFavoriteTeam(match, favorites.teams))) return -1;
   const index = (PRIORITY_LEAGUE_SLUGS as readonly string[]).indexOf(slug);
   return index === -1 ? PRIORITY_LEAGUE_SLUGS.length : index;
 }
 
-/** Urutan stabil: peringkat prioritas, lalu nama liga. Tidak mengubah array masukan. */
+/**
+ * Urutan stabil: peringkat prioritas, lalu nama liga. Laga tim favorit naik ke atas di dalam
+ * kompetisinya. Tidak mengubah array masukan.
+ */
 export function sortLeagueGroups(
   groups: LeagueGroup[],
-  favoriteSlugs: ReadonlySet<string> = new Set(),
+  favorites: FavoriteSets = NO_FAVORITE_SETS,
 ): LeagueGroup[] {
-  return [...groups].sort(
-    (a, b) =>
-      rank(a.league.slug, favoriteSlugs) - rank(b.league.slug, favoriteSlugs) ||
-      a.league.name.localeCompare(b.league.name),
+  return [...groups]
+    .sort(
+      (a, b) =>
+        rank(a, favorites) - rank(b, favorites) || a.league.name.localeCompare(b.league.name),
+    )
+    .map((group) => ({ ...group, matches: favoriteTeamsFirst(group.matches, favorites.teams) }));
+}
+
+function favoriteTeamsFirst(matches: Match[], teams: ReadonlySet<string>): Match[] {
+  if (teams.size === 0) return matches;
+  return [...matches].sort(
+    (a, b) => Number(hasFavoriteTeam(b, teams)) - Number(hasFavoriteTeam(a, teams)),
   );
 }
 
