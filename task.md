@@ -144,7 +144,9 @@ Format: `- [ ]` belum Â· `- [x]` selesai. Setiap task punya kriteria selesai (âœ
   - Tim dikenali dari namanya karena SportSRC tidak memberi id tim. Tersimpan per browser.
 - [x] **T4.6** Ingat sumber stream terakhir per pengguna.
   - Disimpan di `localStorage` sebagai nama penyedia (`provider`), bukan nomor stream, karena nomornya berbeda di tiap laga.
-- [ ] **T4.7** Desktop: mode teater + panel laga live lain di samping player.
+- [x] **T4.7** Desktop: mode teater + panel laga live lain di samping player.
+  - Mulai 1024 px: player 2/3, "Laga live lain" 1/3. Di layar lebih kecil panel turun ke bawah info laga. Hanya laga yang bisa ditonton.
+  - Mode teater tersimpan per browser. Berganti mode hanya mengubah CSS, sehingga stream tidak memuat ulang.
 
 ---
 

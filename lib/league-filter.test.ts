@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  excludeMatch,
   filterByLeague,
   findLeague,
   leagueOptions,
@@ -35,6 +36,23 @@ describe("resolveLeagueParam", () => {
       expect(resolveLeagueParam(param)).toBeNull();
     },
   );
+});
+
+describe("excludeMatch", () => {
+  const lists: LeagueGroup[] = [
+    {
+      league: league("italy-serie-a", "Serie A"),
+      matches: [makeMatch({ id: "1" }), makeMatch({ id: "2" })],
+    },
+    { league: league("spain-la-liga", "La Liga"), matches: [makeMatch({ id: "3" })] },
+  ];
+  const ids = (result: LeagueGroup[]) => result.map((g) => g.matches.map((match) => match.id));
+
+  it("membuang satu laga; kompetisi yang jadi kosong ikut hilang", () => {
+    expect(ids(excludeMatch(lists, "1"))).toEqual([["2"], ["3"]]);
+    expect(ids(excludeMatch(lists, "3"))).toEqual([["1", "2"]]);
+    expect(excludeMatch(lists, null)).toBe(lists);
+  });
 });
 
 describe("leagueOptions", () => {

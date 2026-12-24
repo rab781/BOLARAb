@@ -2,9 +2,12 @@ import { Skeleton } from "@/components/ui/Skeleton";
 
 export function WatchSkeleton() {
   return (
-    <div className="flex flex-col gap-5" role="status">
+    <div
+      className="flex flex-col gap-5 lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-x-8"
+      role="status"
+    >
       <span className="sr-only">Memuat laga…</span>
-      <div className="flex flex-col items-center gap-3 py-2">
+      <div className="flex flex-col items-center gap-3 py-2 lg:col-start-1">
         <Skeleton className="h-4 w-40" />
         <div className="flex w-full items-center justify-between gap-3">
           <Skeleton className="size-14 rounded-full" />
@@ -12,7 +15,8 @@ export function WatchSkeleton() {
           <Skeleton className="size-14 rounded-full" />
         </div>
       </div>
-      <Skeleton className="aspect-video w-full rounded-card" />
+      <Skeleton className="aspect-video w-full rounded-card lg:col-start-1" />
+      <Skeleton className="hidden rounded-card lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:block" />
     </div>
   );
 }

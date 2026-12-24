@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
-import { screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { LeagueGroup, MatchDetail } from "@/lib/types";
 import { WatchView } from "@/components/player/WatchView";
@@ -72,6 +72,46 @@ describe("WatchView", () => {
       "aria-pressed",
       "true",
     );
+  });
+
+  it("panel laga live lain: tanpa laga yang sedang dibuka dan liga terkunci", async () => {
+    const league = makeMatchDetail().league;
+    mockApi(makeMatchDetail({ kickoff: inMinutes(-60), sourcesExpireAt: inMinutes(5) }), [
+      {
+        league,
+        matches: [
+          makeMatch({ id: "1001" }),
+          makeMatch({ id: "1002", home: { ...makeMatch().home, name: "Everton" } }),
+        ],
+      },
+      {
+        league: { ...league, slug: "indonesia-liga-1", name: "Liga 1", isLocked: true },
+        matches: [makeMatch({ id: "1003" })],
+      },
+    ]);
+    renderWithQuery(<WatchView id="1001" />);
+
+    const panel = await screen.findByRole("region", { name: "Laga live lain" });
+    expect(
+      await within(panel).findByRole("link", { name: "Tonton Everton melawan Chelsea" }),
+    ).toHaveAttribute("href", "/match/1002");
+    expect(within(panel).getAllByRole("article")).toHaveLength(1);
+  });
+
+  it("mode teater: iframe tidak dipasang ulang dan diingat untuk laga berikutnya", async () => {
+    vi.spyOn(window, "scrollTo").mockImplementation(() => undefined);
+    mockApi(makeMatchDetail({ sourcesExpireAt: inMinutes(5) }));
+    const first = renderWithQuery(<WatchView id="1001" />);
+    const frame = await screen.findByTitle("Stream Stream 1");
+
+    await userEvent.click(screen.getByRole("button", { name: "Mode teater" }));
+    expect(screen.getByRole("button", { name: "Keluar dari mode teater" })).toBeInTheDocument();
+    expect(screen.getByTitle("Stream Stream 1")).toBe(frame);
+    first.unmount();
+
+    renderWithQuery(<WatchView id="1002" />);
+    await userEvent.click(await screen.findByRole("button", { name: "Keluar dari mode teater" }));
+    expect(screen.getByRole("button", { name: "Mode teater" })).toBeInTheDocument();
   });
 
   it("menampilkan info laga tanpa baris kosong", async () => {
