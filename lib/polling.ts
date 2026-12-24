@@ -1,4 +1,4 @@
-import type { LeagueGroup } from "@/lib/types";
+import type { LeagueGroup, Match } from "@/lib/types";
 
 // Polling adaptif daftar live (task.md T3.9). Saat tidak ada laga berjalan dan kick-off terdekat
 // masih > 30 menit lagi, poll 60 dtk hanya membuang request; turunkan ke 15 menit sebagai jaring
@@ -8,7 +8,9 @@ export const LIVE_POLL_MS = 60_000;
 export const IDLE_POLL_MS = 15 * 60_000;
 export const WAKE_WINDOW_MS = 30 * 60_000;
 
-function earliestKickoff(groups: LeagueGroup[]): number | null {
+type KickoffGroup = { matches: Pick<Match, "kickoff">[] };
+
+function earliestKickoff(groups: KickoffGroup[]): number | null {
   let earliest: number | null = null;
   for (const group of groups) {
     for (const match of group.matches) {
@@ -21,7 +23,7 @@ function earliestKickoff(groups: LeagueGroup[]): number | null {
 
 export function livePollInterval(
   live: LeagueGroup[] | undefined,
-  upcoming: LeagueGroup[] | undefined,
+  upcoming: KickoffGroup[] | undefined,
   now: number,
 ): number {
   // Data belum ada → anggap mungkin ada laga live.

@@ -6,7 +6,7 @@ import type { UseQueryResult } from "@tanstack/react-query";
 
 import type { ApiResult } from "@/lib/api-client";
 import { filterFavorites } from "@/lib/favorites";
-import { filterByLeague } from "@/lib/league-filter";
+import { excludeMatch, filterByLeague } from "@/lib/league-filter";
 import { sortLeagueGroups, visibleLeagueGroups } from "@/lib/league-order";
 import type { LeagueGroup as LeagueGroupData } from "@/lib/types";
 import { useFavorites } from "@/hooks/useFavorites";
@@ -27,6 +27,8 @@ type MatchSectionProps = {
   leagueSlug?: string | null;
   /** Hanya laga kompetisi atau tim favorit (halaman Favorit). */
   onlyFavorites?: boolean;
+  /** Laga yang tidak ditampilkan (halaman tonton: laga yang sedang dibuka). */
+  excludeMatchId?: string | null;
   /** false di halaman liga: nama liga tidak perlu jadi link ke dirinya sendiri. */
   linkLeagues?: boolean;
 };
@@ -41,11 +43,12 @@ export function MatchSection({
   emptyDetail,
   leagueSlug = null,
   onlyFavorites = false,
+  excludeMatchId = null,
   linkLeagues = true,
 }: MatchSectionProps) {
   const headingId = `section-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
   const { sets } = useFavorites();
-  const inLeague = filterByLeague(query.data?.data ?? [], leagueSlug);
+  const inLeague = excludeMatch(filterByLeague(query.data?.data ?? [], leagueSlug), excludeMatchId);
   const groups = sortLeagueGroups(onlyFavorites ? filterFavorites(inLeague, sets) : inLeague, sets);
   const visible = visibleLeagueGroups(groups, showLocked);
   const hiddenCount = groups.length - visible.length;

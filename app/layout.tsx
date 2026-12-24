@@ -33,9 +33,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col">
         <Providers>
           <Header />
-          <main className="mx-auto w-full max-w-5xl flex-1 px-4 pt-6 pb-24 sm:pb-12">
-            {children}
-          </main>
+          {/* Lebar isi diatur tiap halaman; halaman tonton butuh lebih lebar dari yang lain. */}
+          <main className="w-full flex-1 px-4 pt-6 pb-24 sm:pb-12">{children}</main>
           <BottomNav />
         </Providers>
       </body>

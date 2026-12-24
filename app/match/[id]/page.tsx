@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function MatchPage({ params }: PageProps<"/match/[id]">) {
   // params dibaca di dalam Suspense agar kerangka halaman tetap bisa di-prerender (cacheComponents).
   return (
-    <div className="mx-auto max-w-4xl">
+    <div className="mx-auto max-w-7xl has-data-theater:max-w-none">
       <Suspense fallback={<WatchSkeleton />}>
         {params.then(({ id }) => (
           <WatchView key={id} id={id} />

@@ -43,6 +43,14 @@ export function filterByLeague(groups: LeagueGroup[], slug: string | null): Leag
   return slug ? groups.filter((group) => group.league.slug === slug) : groups;
 }
 
+/** Buang satu laga, mis. yang sedang ditonton; kompetisi yang jadi kosong ikut hilang. */
+export function excludeMatch(groups: LeagueGroup[], id: string | null): LeagueGroup[] {
+  if (id === null) return groups;
+  return groups
+    .map((group) => ({ ...group, matches: group.matches.filter((match) => match.id !== id) }))
+    .filter((group) => group.matches.length > 0);
+}
+
 /** Cari data liga dari beberapa daftar (live/jadwal/hasil); null bila tidak ada di mana pun. */
 export function findLeague(lists: (LeagueGroup[] | undefined)[], slug: string): League | null {
   for (const groups of lists) {
