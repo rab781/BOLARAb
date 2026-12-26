@@ -138,7 +138,7 @@ Kenapa wajib proxy:
 | Deploy | **Vercel** (Hobby), region `sin1` | Gratis, cocok untuk Next.js. |
 | CI | **GitHub Actions** | Lint, typecheck, tes, build sebelum merge. |
 | Tes | **Vitest** + Testing Library + **MSW** + **Playwright** | Tes tanpa memakai kuota API (lihat testing-standards.md). |
-| Waktu | `date-fns` + `date-fns-tz` | Konversi UTC → WIB/zona pengguna. |
+| Waktu | `Intl` di browser, `date-fns` + `date-fns-tz` di server | Konversi UTC → WIB/zona pengguna tanpa menambah bundle browser. |
 
 ### 4.2 Endpoint internal (proxy)
 | Route internal | Memanggil | TTL cache |

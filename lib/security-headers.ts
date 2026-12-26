@@ -26,7 +26,7 @@ function httpsSources(hosts: string[]): string {
   return hosts.flatMap((host) => [`https://${host}`, `https://*.${host}`]).join(" ");
 }
 
-export function buildCsp({ embedHosts, imageHosts, isDev }: SecurityHeaderOptions): string {
+export function buildCsp({ embedHosts, imageHosts, isDev, mode }: SecurityHeaderOptions): string {
   return [
     "default-src 'self'",
     `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
@@ -39,7 +39,8 @@ export function buildCsp({ embedHosts, imageHosts, isDev }: SecurityHeaderOption
     "base-uri 'self'",
     "form-action 'self'",
     "frame-ancestors 'none'",
-    ...(isDev ? [] : ["upgrade-insecure-requests"]),
+    // Browser mengabaikannya di mode report-only dan mencatat error di console.
+    ...(isDev || mode === "report-only" ? [] : ["upgrade-insecure-requests"]),
   ].join("; ");
 }
 

@@ -12,6 +12,7 @@ import { FavoriteButton } from "@/components/match/FavoriteButton";
 import { MatchSection } from "@/components/match/MatchSection";
 import { EmptyState } from "@/components/states/EmptyState";
 import { QuotaBanner } from "@/components/states/QuotaBanner";
+import { RemoteLogo } from "@/components/ui/RemoteLogo";
 import { Skeleton } from "@/components/ui/Skeleton";
 
 type LeagueViewProps = {
@@ -50,8 +51,7 @@ export function LeagueView({ slug: rawSlug }: LeagueViewProps) {
     <div className="flex flex-col gap-8">
       <header className="flex items-center gap-3">
         {league?.logo ? (
-          // eslint-disable-next-line @next/next/no-img-element -- lihat TeamBadge
-          <img src={league.logo} alt="" className="size-10 object-contain" />
+          <RemoteLogo src={league.logo} size={40} loading="eager" className="size-10" />
         ) : (
           <span aria-hidden="true" className="size-10 rounded-full bg-surface" />
         )}
@@ -138,7 +138,7 @@ export function LeagueViewSkeleton() {
     <div className="flex flex-col gap-8" role="status">
       <span className="sr-only">Memuat kompetisi…</span>
       <div className="flex items-center gap-3">
-        <Skeleton className="size-10 rounded-full" />
+        <Skeleton shape="circle" className="size-10" />
         <Skeleton className="h-7 w-48" />
       </div>
       <Skeleton className="h-24 w-full" />

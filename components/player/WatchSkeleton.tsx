@@ -10,13 +10,16 @@ export function WatchSkeleton() {
       <div className="flex flex-col items-center gap-3 py-2 lg:col-start-1">
         <Skeleton className="h-4 w-40" />
         <div className="flex w-full items-center justify-between gap-3">
-          <Skeleton className="size-14 rounded-full" />
+          <Skeleton shape="circle" className="size-14" />
           <Skeleton className="h-12 w-28" />
-          <Skeleton className="size-14 rounded-full" />
+          <Skeleton shape="circle" className="size-14" />
         </div>
       </div>
-      <Skeleton className="aspect-video w-full rounded-card lg:col-start-1" />
-      <Skeleton className="hidden rounded-card lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:block" />
+      <Skeleton shape="card" className="aspect-video w-full lg:col-start-1" />
+      <Skeleton
+        shape="card"
+        className="hidden lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:block"
+      />
     </div>
   );
 }

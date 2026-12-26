@@ -47,10 +47,16 @@ type OkOptions = {
 
 export function ok<T>(data: T, meta: ResponseMeta, options: OkOptions = {}) {
   const ttl = options.ttlSeconds;
-  const cacheControl =
-    ttl !== undefined && Number.isFinite(ttl) && ttl > 0
-      ? `public, max-age=0, s-maxage=${Math.floor(ttl)}, stale-while-revalidate=${Math.min(STALE_GRACE_SECONDS, Math.floor(ttl))}`
-      : "no-store";
+  const seconds = ttl !== undefined && Number.isFinite(ttl) ? Math.floor(ttl) : 0;
+  // Aturan CDN di header sendiri: browser ikut mematuhi stale-while-revalidate di Cache-Control,
+  // sehingga data preload diminta dua kali dan polling bisa menerima salinan basi.
+  const headers: Record<string, string> =
+    seconds > 0
+      ? {
+          "Cache-Control": "public, max-age=0",
+          "CDN-Cache-Control": `public, s-maxage=${seconds}, stale-while-revalidate=${Math.min(STALE_GRACE_SECONDS, seconds)}`,
+        }
+      : { "Cache-Control": "no-store" };
 
   return Response.json(
     {
@@ -62,7 +68,7 @@ export function ok<T>(data: T, meta: ResponseMeta, options: OkOptions = {}) {
         quotaExhausted: isQuotaExhausted(),
       },
     },
-    { headers: { "Cache-Control": cacheControl } },
+    { headers },
   );
 }
 

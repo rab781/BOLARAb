@@ -95,7 +95,7 @@ frame-ancestors 'none';
 upgrade-insecure-requests;
 ```
 
-`{CDN_BADGE_HOST}` dan `{EMBED_HOSTS}` diisi setelah Fase 0 (task.md T0.5, T0.7). Mulai dengan `Content-Security-Policy-Report-Only` selama 1 minggu, baru ditegakkan.
+`{CDN_BADGE_HOST}` dan `{EMBED_HOSTS}` diisi setelah Fase 0 (task.md T0.5, T0.7). Mulai dengan `Content-Security-Policy-Report-Only` selama 1 minggu, baru ditegakkan. `upgrade-insecure-requests` hanya dikirim saat ditegakkan, karena browser mengabaikannya di mode report-only.
 
 ### Header keamanan lain
 

@@ -8,7 +8,8 @@ import { canCallUpstream, ttlMultiplier } from "@/lib/quota";
 import { prepareRequest } from "@/lib/server-init";
 import { getMatches, type UpstreamMatchStatus } from "@/lib/sportsrc/client";
 import { toLeagueGroups } from "@/lib/sportsrc/mappers";
-import { isDateInRange, localDayInUtc, todayIn } from "@/lib/time";
+import { todayIn } from "@/lib/time";
+import { isDateInRange, localDayInUtc } from "@/lib/time-range";
 import type { LeagueGroup, MatchListStatus } from "@/lib/types";
 
 // GET /api/matches?status=live|upcoming|finished&date=YYYY-MM-DD (api-standards.md §2)

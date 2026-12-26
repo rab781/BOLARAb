@@ -244,7 +244,7 @@ export async function GET(_req: Request, ctx: { params: Promise<{ id: string }> 
 
 - Tailwind utilitas langsung di JSX. Tanpa CSS Modules / styled-components.
 - Token warna, radius, font didefinisikan sekali di `app/globals.css` (`@theme`, Tailwind v4) (design.md §7). **Tidak ada hex di komponen.**
-- Gabung kelas kondisional dengan helper `cn()` (`clsx` + `tailwind-merge`) di `lib/cn.ts`.
+- Gabung kelas kondisional dengan helper `cn()` (`clsx`) di `lib/cn.ts`. Helper ini tidak menyelesaikan konflik kelas; variasi disediakan lewat prop.
 - Mobile-first: kelas dasar untuk HP, `sm:` `lg:` untuk layar besar.
 
 ---

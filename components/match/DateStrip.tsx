@@ -40,7 +40,6 @@ export function DateStrip({ days, selected, hrefFor }: DateStripProps) {
                 href={hrefFor(day.date)}
                 scroll={false}
                 aria-current={isSelected ? "date" : undefined}
-                aria-label={day.fullLabel}
                 className={cn(
                   "flex min-h-14 min-w-14 flex-col items-center justify-center rounded-control border px-3 py-1 transition-colors",
                   isSelected
@@ -48,10 +47,12 @@ export function DateStrip({ days, selected, hrefFor }: DateStripProps) {
                     : "border-line bg-surface text-muted hover:text-fg",
                 )}
               >
-                <span className="text-xs font-medium whitespace-nowrap">{day.label}</span>
+                <span className="text-xs font-medium whitespace-nowrap">{day.label}</span>{" "}
                 <span className="font-score text-xl leading-6 font-bold tabular-nums">
                   {day.day}
-                </span>
+                </span>{" "}
+                {/* Nama tautan memuat teks yang terlihat, agar bisa dipilih dengan perintah suara. */}
+                <span className="sr-only">{day.month}</span>
               </Link>
             </li>
           );

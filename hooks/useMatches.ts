@@ -3,6 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 
 import { fetchApi } from "@/lib/api-client";
+import { matchesPath } from "@/lib/api-paths";
 import type { LeagueGroup, MatchListStatus } from "@/lib/types";
 
 /** Interval poll per status. Live 60 dtk (design.md §4.2); server tetap memakai cache bersama. */
@@ -29,11 +30,7 @@ export function useMatches(
 ) {
   return useQuery({
     queryKey: matchesQueryKey(status, date),
-    queryFn: ({ signal }) => {
-      const params = new URLSearchParams({ status });
-      if (date) params.set("date", date);
-      return fetchApi<LeagueGroup[]>(`/api/matches?${params}`, signal);
-    },
+    queryFn: ({ signal }) => fetchApi<LeagueGroup[]>(matchesPath(status, date), signal),
     enabled,
     refetchInterval: (query) =>
       typeof refetchIntervalMs === "function"

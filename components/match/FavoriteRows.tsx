@@ -6,6 +6,7 @@ import type { FavoriteLeague, FavoriteTeam } from "@/lib/favorites";
 import { useFavorites } from "@/hooks/useFavorites";
 import { FavoriteButton } from "@/components/match/FavoriteButton";
 import { TeamBadge } from "@/components/match/TeamBadge";
+import { RemoteLogo } from "@/components/ui/RemoteLogo";
 
 const ROW_CLASS = "flex min-h-12 items-center gap-2.5 pr-1 pl-3";
 
@@ -29,8 +30,7 @@ export function FavoriteLeagueRow({ league }: { league: FavoriteLeague }) {
   return (
     <li className={ROW_CLASS}>
       {league.logo ? (
-        // eslint-disable-next-line @next/next/no-img-element -- lihat TeamBadge
-        <img src={league.logo} alt="" loading="lazy" className="size-6 shrink-0 object-contain" />
+        <RemoteLogo src={league.logo} size={24} className="size-6" />
       ) : (
         <span aria-hidden="true" className="size-6 shrink-0 rounded-full border border-line" />
       )}

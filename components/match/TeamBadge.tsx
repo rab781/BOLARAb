@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { cn } from "@/lib/cn";
 import type { Team } from "@/lib/types";
+import { RemoteLogo } from "@/components/ui/RemoteLogo";
 
 type TeamBadgeProps = {
   team: Pick<Team, "name" | "code" | "badge">;
@@ -22,16 +23,11 @@ export function TeamBadge({ team, size = "sm" }: TeamBadgeProps) {
 
   if (team.badge && !hasFailed) {
     return (
-      // URL logo sudah lolos allowlist IMAGE_HOSTS di mapper. <img> biasa karena logo kecil
-      // dan CDN-nya sudah mengompres; next/image hanya menambah lompatan lewat server.
-      // eslint-disable-next-line @next/next/no-img-element
-      <img
+      <RemoteLogo
         src={team.badge}
-        alt=""
-        loading="lazy"
-        decoding="async"
+        size={size === "lg" ? 56 : 24}
         onError={() => setHasFailed(true)}
-        className={cn("shrink-0 object-contain", SIZE_CLASS[size])}
+        className={SIZE_CLASS[size]}
       />
     );
   }

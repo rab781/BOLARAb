@@ -6,6 +6,7 @@ import Link from "next/link";
 import { cn } from "@/lib/cn";
 import type { LeagueOption } from "@/lib/league-filter";
 import { centerInScroller } from "@/lib/scroll";
+import { RemoteLogo } from "@/components/ui/RemoteLogo";
 
 type LeagueFilterProps = {
   options: LeagueOption[];
@@ -58,10 +59,7 @@ export function LeagueFilter({ options, selected, selectedName, hrefFor }: Leagu
                     : "border-line bg-surface text-muted hover:text-fg",
                 )}
               >
-                {option?.logo && (
-                  // eslint-disable-next-line @next/next/no-img-element -- lihat TeamBadge
-                  <img src={option.logo} alt="" loading="lazy" className="size-4 object-contain" />
-                )}
+                {option?.logo && <RemoteLogo src={option.logo} size={16} className="size-4" />}
                 <span>{option ? option.name : "Semua"}</span>
                 {option && option.count > 0 && (
                   <span className="text-xs text-muted tabular-nums">
