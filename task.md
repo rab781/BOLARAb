@@ -154,7 +154,8 @@ Format: `- [ ]` belum · `- [x]` selesai. Setiap task punya kriteria selesai (�
 
 - [x] **T5.1** PWA: `manifest.webmanifest`, ikon 192/512, theme color.
   - Ikon dibuat dari `app/icon.svg` dengan `npm run icons`. Tanpa service worker: data dan stream live tidak berguna saat offline.
-- [ ] **T5.2** Toggle tema terang/gelap.
+- [x] **T5.2** Toggle tema terang/gelap.
+  - Bawaan gelap, tidak mengikuti tema perangkat; pilihan terang diingat per browser. `public/theme.js` memasangnya sebelum halaman digambar.
 - [ ] **T5.3** Lighthouse: performa & aksesibilitas ≥ 90 (kontras, label tombol ikon, fokus keyboard).
 - [ ] **T5.4** Halaman "Tentang": sumber data, batasan paket Free, disclaimer.
 - [ ] **T5.5** (Opsional) Notifikasi kick-off laga favorit.

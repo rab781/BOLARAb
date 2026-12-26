@@ -245,8 +245,8 @@ Loading (skeleton), kosong, error (tombol coba lagi), kuota habis (banner, data 
 
 ## 7. Desain visual
 
-- **Tema**: dark-first (nyaman menonton malam), mode terang opsional.
-- **Warna**
+- **Tema**: dark-first (nyaman menonton malam), mode terang opsional lewat tombol di header. Nilai tema terang ada di `app/globals.css`.
+- **Warna** (tema gelap)
   - Latar `#0B0F14`, permukaan `#131A22`, garis `#1F2A36`
   - Teks utama `#E6EDF3`, teks sekunder `#8B98A5`
   - Aksen (hijau lapangan) `#22C55E`
