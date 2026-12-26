@@ -17,8 +17,10 @@ describe("ok()", () => {
   it("membungkus data dengan meta dan header cache CDN", async () => {
     const res = ok([1], meta, { ttlSeconds: 300 });
     expect(res.status).toBe(200);
-    expect(res.headers.get("Cache-Control")).toBe(
-      "public, max-age=0, s-maxage=300, stale-while-revalidate=30",
+    // Browser tidak boleh melihat stale-while-revalidate: polling jadi menerima salinan basi.
+    expect(res.headers.get("Cache-Control")).toBe("public, max-age=0");
+    expect(res.headers.get("CDN-Cache-Control")).toBe(
+      "public, s-maxage=300, stale-while-revalidate=30",
     );
     expect(await res.json()).toEqual({
       data: [1],
@@ -27,7 +29,9 @@ describe("ok()", () => {
   });
 
   it("tanpa TTL → no-store", () => {
-    expect(ok({}, meta).headers.get("Cache-Control")).toBe("no-store");
+    const { headers } = ok({}, meta);
+    expect(headers.get("Cache-Control")).toBe("no-store");
+    expect(headers.get("CDN-Cache-Control")).toBeNull();
   });
 
   it("menandai quotaLow saat sisa kuota < 100", async () => {

@@ -1,7 +1,3 @@
-import { addDays } from "date-fns";
-import { id as localeId } from "date-fns/locale/id";
-import { formatInTimeZone } from "date-fns-tz";
-
 import { isValidDate } from "@/lib/time";
 
 // Strip tanggal Jadwal & Hasil (design.md §6.5, task.md T4.1–T4.3).
@@ -21,21 +17,47 @@ export type StripDay = {
   label: string;
   /** Angka tanggal ("21"). */
   day: string;
-  /** "Senin, 21 Desember" untuk pembaca layar. */
-  fullLabel: string;
+  /** "Desember", untuk pembaca layar. */
+  month: string;
 };
 
-/** Tengah hari UTC: format per tanggal tidak bergeser oleh zona waktu. */
-function noonUtc(date: string): Date {
-  return new Date(`${date}T12:00:00Z`);
-}
+// Nama ditulis di sini, bukan lewat date-fns/locale, agar tidak menambah bundle browser.
+const WEEKDAYS = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+const MONTHS = [
+  "Januari",
+  "Februari",
+  "Maret",
+  "April",
+  "Mei",
+  "Juni",
+  "Juli",
+  "Agustus",
+  "September",
+  "Oktober",
+  "November",
+  "Desember",
+];
 
 function shift(date: string, days: number): string {
-  return formatInTimeZone(addDays(noonUtc(date), days), "UTC", "yyyy-MM-dd");
+  const shifted = new Date(`${date}T00:00:00Z`);
+  shifted.setUTCDate(shifted.getUTCDate() + days);
+  return shifted.toISOString().slice(0, 10);
 }
 
-function format(date: string, pattern: string): string {
-  return formatInTimeZone(noonUtc(date), "UTC", pattern, { locale: localeId });
+/** Hitungan dalam UTC: tanggal tidak bergeser oleh zona waktu perangkat. */
+function dateParts(date: string) {
+  const value = new Date(`${date}T00:00:00Z`);
+  return {
+    weekday: WEEKDAYS[value.getUTCDay()]!,
+    day: String(value.getUTCDate()),
+    month: MONTHS[value.getUTCMonth()]!,
+  };
+}
+
+/** "Senin, 21 Desember" */
+function fullDate(date: string): string {
+  const { weekday, day, month } = dateParts(date);
+  return `${weekday}, ${day} ${month}`;
 }
 
 function relativeName(date: string, today: string): "hari ini" | "besok" | "kemarin" | null {
@@ -50,11 +72,12 @@ export function stripDays(kind: DayListKind, today: string): StripDay[] {
   return Array.from({ length: to - from + 1 }, (_, index) => {
     const date = shift(today, from + index);
     const relative = relativeName(date, today);
+    const { weekday, day, month } = dateParts(date);
     return {
       date,
-      label: relative ? relative[0]!.toUpperCase() + relative.slice(1) : format(date, "EEE"),
-      day: format(date, "d"),
-      fullLabel: format(date, "EEEE, d MMMM"),
+      label: relative ? relative[0]!.toUpperCase() + relative.slice(1) : weekday.slice(0, 3),
+      day,
+      month,
     };
   });
 }
@@ -72,7 +95,7 @@ export function resolveSelectedDate(
 /** Judul & teks kosong untuk tanggal terpilih. */
 export function dayListCopy(kind: DayListKind, date: string, today: string) {
   const relative = relativeName(date, today);
-  const when = relative ?? format(date, "EEEE, d MMMM");
+  const when = relative ?? fullDate(date);
   const on = relative ?? `pada ${when}`;
 
   if (kind === "upcoming") {

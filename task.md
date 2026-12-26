@@ -157,6 +157,9 @@ Format: `- [ ]` belum · `- [x]` selesai. Setiap task punya kriteria selesai (�
 - [x] **T5.2** Toggle tema terang/gelap.
   - Bawaan gelap, tidak mengikuti tema perangkat; pilihan terang diingat per browser. `public/theme.js` memasangnya sebelum halaman digambar.
 - [ ] **T5.3** Lighthouse: performa & aksesibilitas ≥ 90 (kontras, label tombol ikon, fokus keyboard).
+  - Selesai: aksesibilitas 100 dan best practices 100 di semua halaman yang diukur (Lighthouse HP, build lokal).
+  - Belum: performa masih 68–88, Beranda 75–97 tergantung jumlah laga live. LCP ±3,3–4,3 dtk karena isinya baru digambar di browser; perlu dirender di server.
+  - Logo lewat `next/image` (dua ukuran, hanya host di `IMAGE_HOSTS` saat build). Data laga diminta sejak awal oleh `public/early-data.js`, lalu dipakai `fetchApi`.
 - [ ] **T5.4** Halaman "Tentang": sumber data, batasan paket Free, disclaimer.
 - [ ] **T5.5** (Opsional) Notifikasi kick-off laga favorit.
 

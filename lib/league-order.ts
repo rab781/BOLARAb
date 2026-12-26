@@ -1,3 +1,4 @@
+import { compareNames } from "@/lib/compare-names";
 import { type FavoriteSets, hasFavoriteTeam, NO_FAVORITE_SETS } from "@/lib/favorites";
 import type { LeagueGroup, Match } from "@/lib/types";
 
@@ -31,7 +32,7 @@ export function sortLeagueGroups(
   return [...groups]
     .sort(
       (a, b) =>
-        rank(a, favorites) - rank(b, favorites) || a.league.name.localeCompare(b.league.name),
+        rank(a, favorites) - rank(b, favorites) || compareNames(a.league.name, b.league.name),
     )
     .map((group) => ({ ...group, matches: favoriteTeamsFirst(group.matches, favorites.teams) }));
 }

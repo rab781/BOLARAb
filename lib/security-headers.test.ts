@@ -19,8 +19,13 @@ describe("buildCsp", () => {
     expect(csp).not.toContain("unsafe-eval");
   });
 
+  it("upgrade-insecure-requests hanya saat ditegakkan", () => {
+    expect(buildCsp({ ...base, mode: "enforce" })).toContain("upgrade-insecure-requests");
+    expect(buildCsp(base)).not.toContain("upgrade-insecure-requests");
+  });
+
   it("dev mengizinkan unsafe-eval dan tanpa upgrade-insecure-requests", () => {
-    const csp = buildCsp({ ...base, isDev: true });
+    const csp = buildCsp({ ...base, mode: "enforce", isDev: true });
     expect(csp).toContain("'unsafe-eval'");
     expect(csp).not.toContain("upgrade-insecure-requests");
   });

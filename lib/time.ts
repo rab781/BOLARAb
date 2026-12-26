@@ -1,16 +1,38 @@
-import { addDays } from "date-fns";
-import { formatInTimeZone, fromZonedTime } from "date-fns-tz";
-
 // Semua waktu disimpan & diolah dalam UTC, ditampilkan di zona pengguna (default WIB).
+// Dipakai di browser: pakai Intl bawaan, bukan date-fns (lihat lib/time-range.ts untuk server).
 
 export const DEFAULT_TIME_ZONE = "Asia/Jakarta";
-export const DATE_RANGE_DAYS = 7;
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
+// Membuat Intl.DateTimeFormat mahal di HP lambat, jadi satu per zona lalu dipakai ulang.
+function cachedFormat(locale: string, options: Intl.DateTimeFormatOptions) {
+  const formats = new Map<string, Intl.DateTimeFormat>();
+  return (date: Date, timeZone: string): string => {
+    let format = formats.get(timeZone);
+    if (!format) {
+      format = new Intl.DateTimeFormat(locale, { ...options, timeZone });
+      formats.set(timeZone, format);
+    }
+    return format.format(date);
+  };
+}
+
+// Bahasa Swedia menulis tanggal sebagai YYYY-MM-DD.
+const formatIsoDate = cachedFormat("sv-SE", {
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+const formatClock = cachedFormat("en-GB", {
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+});
+
 /** Tanggal hari ini (YYYY-MM-DD) di zona tertentu. */
 export function todayIn(timeZone: string = DEFAULT_TIME_ZONE, now: Date = new Date()): string {
-  return formatInTimeZone(now, timeZone, "yyyy-MM-dd");
+  return formatIsoDate(now, timeZone);
 }
 
 export function isValidDate(value: string): boolean {
@@ -19,39 +41,9 @@ export function isValidDate(value: string): boolean {
   return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value);
 }
 
-/** Tanggal berada di rentang hari ini ± DATE_RANGE_DAYS (zona WIB)? */
-export function isDateInRange(
-  value: string,
-  timeZone: string = DEFAULT_TIME_ZONE,
-  now: Date = new Date(),
-): boolean {
-  if (!isValidDate(value)) return false;
-  const min = formatInTimeZone(addDays(now, -DATE_RANGE_DAYS), timeZone, "yyyy-MM-dd");
-  const max = formatInTimeZone(addDays(now, DATE_RANGE_DAYS), timeZone, "yyyy-MM-dd");
-  return value >= min && value <= max;
-}
-
-/**
- * Batas satu hari lokal dalam UTC, dan tanggal UTC yang beririsan dengannya.
- * SportSRC memakai tanggal UTC, sehingga satu hari WIB (UTC+7) = sebagian tanggal UTC
- * kemarin (17:00–24:00) + sebagian tanggal UTC hari itu (00:00–17:00).
- */
-export function localDayInUtc(date: string, timeZone: string = DEFAULT_TIME_ZONE) {
-  const start = fromZonedTime(`${date}T00:00:00`, timeZone);
-  const end = fromZonedTime(
-    `${formatInTimeZone(addDays(start, 1), timeZone, "yyyy-MM-dd")}T00:00:00`,
-    timeZone,
-  );
-  const utcDates = new Set([
-    formatInTimeZone(start, "UTC", "yyyy-MM-dd"),
-    formatInTimeZone(new Date(end.getTime() - 1), "UTC", "yyyy-MM-dd"),
-  ]);
-  return { startIso: start.toISOString(), endIso: end.toISOString(), utcDates: [...utcDates] };
-}
-
 /** "21:00" */
 export function formatKickoff(iso: string, timeZone: string = DEFAULT_TIME_ZONE): string {
-  return formatInTimeZone(new Date(iso), timeZone, "HH:mm");
+  return formatClock(new Date(iso), timeZone);
 }
 
 /** "1j 05m" / "12m" sampai kick-off; null jika sudah lewat. */

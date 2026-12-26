@@ -1,17 +1,13 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  countdown,
-  formatKickoff,
-  isDateInRange,
-  isValidDate,
-  localDayInUtc,
-  todayIn,
-} from "./time";
+import { countdown, formatKickoff, isValidDate, todayIn } from "./time";
+import { isDateInRange, localDayInUtc } from "./time-range";
 
 describe("time", () => {
   it("memformat jam kick-off dalam WIB", () => {
     expect(formatKickoff("2026-12-09T14:00:00.000Z")).toBe("21:00");
+    // Tengah malam ditulis 00, bukan 24.
+    expect(formatKickoff("2026-12-09T17:05:00.000Z")).toBe("00:05");
   });
 
   it("tanggal hari ini mengikuti WIB, bukan UTC", () => {

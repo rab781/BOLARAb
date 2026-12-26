@@ -43,6 +43,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             dangerouslySetInnerHTML dilarang (security-policies.md §5). */}
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}
         <script src="/theme.js" />
+        {/* Tanpa async: dengan async ia antre di belakang JavaScript aplikasi. */}
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        <script src="/early-data.js" />
       </head>
       <body className="flex min-h-full flex-col">
         <Providers>

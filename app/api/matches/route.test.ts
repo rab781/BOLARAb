@@ -38,8 +38,8 @@ describe("GET /api/matches", () => {
     const body = await res.json();
 
     expect(res.status).toBe(200);
-    expect(res.headers.get("Cache-Control")).toBe(
-      "public, max-age=0, s-maxage=300, stale-while-revalidate=30",
+    expect(res.headers.get("CDN-Cache-Control")).toBe(
+      "public, s-maxage=300, stale-while-revalidate=30",
     );
     expect(body.meta).toMatchObject({ stale: false, quotaLow: false });
     expect(body.data[0].league).toMatchObject({ name: "UEFA Champions League", isLocked: false });
@@ -50,14 +50,15 @@ describe("GET /api/matches", () => {
     await get("?status=live");
 
     vi.setSystemTime(NOW.getTime() + 200_000); // 200 dtk kemudian: sisa segar 100 dtk
-    expect((await get("?status=live")).headers.get("Cache-Control")).toBe(
-      "public, max-age=0, s-maxage=100, stale-while-revalidate=30",
+    expect((await get("?status=live")).headers.get("CDN-Cache-Control")).toBe(
+      "public, s-maxage=100, stale-while-revalidate=30",
     );
 
     vi.setSystemTime(NOW.getTime() + 301_000); // lewat TTL: disajikan basi, pembaruan di latar
     const stale = await get("?status=live");
     expect((await stale.json()).meta.stale).toBe(true);
     expect(stale.headers.get("Cache-Control")).toBe("no-store");
+    expect(stale.headers.get("CDN-Cache-Control")).toBeNull();
   });
 
   it("jadwal hari WIB: laga 19:00–20:00 UTC tanggal 9 masuk tanggal 10 WIB", async () => {

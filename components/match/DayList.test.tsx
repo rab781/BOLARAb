@@ -60,11 +60,11 @@ describe("DayList", () => {
     renderWithQuery(<DayList status="upcoming" />);
 
     expect(await screen.findByRole("heading", { name: "Jadwal hari ini" })).toBeVisible();
-    expect(screen.getByRole("link", { name: "Sabtu, 19 Desember" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Hari ini 19 Desember" })).toHaveAttribute(
       "aria-current",
       "date",
     );
-    expect(screen.getByRole("link", { name: "Minggu, 20 Desember" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Besok 20 Desember" })).toHaveAttribute(
       "href",
       "/jadwal?tanggal=2026-12-20",
     );
@@ -78,12 +78,12 @@ describe("DayList", () => {
     renderWithQuery(<DayList status="upcoming" />);
 
     expect(await screen.findByRole("heading", { name: "Jadwal Senin, 21 Desember" })).toBeVisible();
-    expect(screen.getByRole("link", { name: "Senin, 21 Desember" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Sen 21 Desember" })).toHaveAttribute(
       "aria-current",
       "date",
     );
     // Hari ini tanpa ?tanggal agar URL tetap bersih.
-    expect(screen.getByRole("link", { name: "Sabtu, 19 Desember" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Hari ini 19 Desember" })).toHaveAttribute(
       "href",
       "/jadwal",
     );
@@ -101,7 +101,7 @@ describe("DayList", () => {
     expect(await screen.findByRole("heading", { name: "Hasil hari ini" })).toBeVisible();
     const nav = screen.getByRole("navigation", { name: "Pilih tanggal" });
     expect(nav.querySelectorAll("a")).toHaveLength(8);
-    expect(screen.getByRole("link", { name: "Jumat, 18 Desember" })).toHaveTextContent("Kemarin");
+    expect(screen.getByRole("link", { name: "Kemarin 18 Desember" })).toHaveTextContent("Kemarin");
   });
 
   it("filter kompetisi: ?liga menyaring daftar dan dipertahankan saat ganti tanggal", async () => {
@@ -138,7 +138,7 @@ describe("DayList", () => {
     );
     expect(filter).toBeVisible();
     // Strip tanggal mempertahankan filter.
-    expect(screen.getByRole("link", { name: "Sabtu, 19 Desember" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Hari ini 19 Desember" })).toHaveAttribute(
       "href",
       "/jadwal?liga=spain-la-liga",
     );

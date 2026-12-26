@@ -7,12 +7,14 @@ import { TeamBadge } from "@/components/match/TeamBadge";
 const team = { name: "Arsenal", code: "ARS", color: null, badge: "https://img.test/ars.png" };
 
 describe("TeamBadge", () => {
-  it("menampilkan logo, lalu kode tim jika logo gagal dimuat", () => {
+  it("menampilkan logo kecil, lalu logo asli, lalu kode tim jika keduanya gagal", () => {
     const { container } = render(<TeamBadge team={team} />);
-    const img = container.querySelector("img");
-    expect(img).toHaveAttribute("src", team.badge);
+    const img = () => container.querySelector("img")!;
+    expect(img().getAttribute("src")).toContain("/_next/image?url=");
     // Event error gambar tidak bisa dipicu userEvent; fireEvent dipakai khusus untuk ini.
-    fireEvent.error(img!);
+    fireEvent.error(img());
+    expect(img()).toHaveAttribute("src", team.badge);
+    fireEvent.error(img());
     expect(screen.getByText("ARS")).toBeInTheDocument();
   });
 

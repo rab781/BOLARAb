@@ -7,6 +7,7 @@ import type { LeagueGroup as LeagueGroupData } from "@/lib/types";
 import { useFavorites } from "@/hooks/useFavorites";
 import { FavoriteButton } from "@/components/match/FavoriteButton";
 import { MatchCard } from "@/components/match/MatchCard";
+import { RemoteLogo } from "@/components/ui/RemoteLogo";
 
 type LeagueGroupProps = {
   group: LeagueGroupData;
@@ -29,10 +30,7 @@ export function LeagueGroup({ group, now, linkLeague = true }: LeagueGroupProps)
       )}
     >
       <header className="flex items-center min-h-11 gap-2.5 border-b border-line px-3">
-        {league.logo && (
-          // eslint-disable-next-line @next/next/no-img-element -- lihat TeamBadge
-          <img src={league.logo} alt="" loading="lazy" className="size-5 object-contain" />
-        )}
+        {league.logo && <RemoteLogo src={league.logo} size={20} className="size-5" />}
         <h3 id={headingId} className="min-w-0 truncate text-sm font-semibold">
           {linkLeague ? (
             <Link

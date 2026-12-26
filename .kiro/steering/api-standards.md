@@ -171,7 +171,8 @@ Helper wajib: `lib/http/respond.ts` mengekspor `ok(data, meta)`, `fail(code, mes
 
 | Header | Nilai | Di mana |
 |---|---|---|
-| `Cache-Control` | `public, max-age=0, s-maxage=<ttl>, stale-while-revalidate=<ttl*2>` | Semua GET publik sukses |
+| `Cache-Control` | `public, max-age=0` | Semua GET publik sukses |
+| `CDN-Cache-Control` | `public, s-maxage=<sisa ttl>, stale-while-revalidate=<maks 30>` | Sama; dipisah agar browser tidak ikut memakai salinan basi |
 | `Cache-Control` | `no-store` | `/api/quota`, semua respons error 4xx/5xx |
 | `Retry-After` | detik | 429, 503 |
 | `Content-Type` | `application/json; charset=utf-8` | Semua |

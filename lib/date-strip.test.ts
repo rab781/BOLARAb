@@ -16,7 +16,7 @@ describe("stripDays", () => {
       "2026-12-24",
     ]);
     expect(days.map((d) => d.label)).toEqual(["Hari ini", "Besok", "Sen", "Sel", "Rab", "Kam"]);
-    expect(days[2]).toMatchObject({ day: "21", fullLabel: "Senin, 21 Desember" });
+    expect(days[2]).toMatchObject({ day: "21", month: "Desember" });
   });
 
   it("hasil: 7 hari ke belakang sampai hari ini, urut lama ke baru", () => {

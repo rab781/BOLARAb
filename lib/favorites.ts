@@ -1,5 +1,6 @@
 import * as z from "zod/mini";
 
+import { compareNames } from "@/lib/compare-names";
 import type { League, LeagueGroup, Match, Team } from "@/lib/types";
 
 // Favorit tim & kompetisi (design.md §6.6, task.md T4.5). Tersimpan di localStorage saja.
@@ -121,7 +122,7 @@ export function searchFavoritable(
       if (searchText(team.name).includes(needle)) teams.set(teamKey(team.name), team);
     }
   }
-  const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name);
+  const byName = (a: { name: string }, b: { name: string }) => compareNames(a.name, b.name);
   return {
     leagues: [...leagues.values()].sort(byName).slice(0, limit),
     teams: [...teams.values()].sort(byName).slice(0, limit),

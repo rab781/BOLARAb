@@ -1,3 +1,5 @@
+import { takeEarlyResponse } from "@/lib/early-data";
+
 // Klien browser untuk /api/* milik sendiri. Upstream SportSRC tidak pernah dipanggil dari sini
 // (code-conventions.md §9). Respons sudah divalidasi Zod di server, jadi cukup diberi tipe.
 
@@ -34,7 +36,9 @@ export async function fetchApi<T>(
 ): Promise<ApiResult<T>> {
   let response: Response;
   try {
-    response = await fetch(path, { signal, headers: { Accept: "application/json", ...headers } });
+    response =
+      (await takeEarlyResponse(path)) ??
+      (await fetch(path, { signal, headers: { Accept: "application/json", ...headers } }));
   } catch (error) {
     if (error instanceof DOMException && error.name === "AbortError") throw error;
     throw new ApiError("NETWORK_ERROR", 0, NETWORK_MESSAGE);

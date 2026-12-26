@@ -36,20 +36,25 @@ export function HomeView() {
         emptyTitle="Tidak ada laga live saat ini"
         emptyDetail={nextText}
       />
-      <MatchSection
-        title="Nanti hari ini"
-        query={upcoming}
-        now={now}
-        showLocked={showLocked}
-        emptyTitle="Tidak ada laga lagi hari ini"
-      />
-      <div className="border-t border-line pt-1">
-        <Toggle
-          label="Tampilkan laga yang tidak tersedia di paket gratis"
-          checked={showLocked}
-          onChange={setShowLocked}
-        />
-      </div>
+      {/* Menunggu daftar live, agar bagian ini tidak terdorong turun saat laga live muncul. */}
+      {!live.isPending && (
+        <>
+          <MatchSection
+            title="Nanti hari ini"
+            query={upcoming}
+            now={now}
+            showLocked={showLocked}
+            emptyTitle="Tidak ada laga lagi hari ini"
+          />
+          <div className="border-t border-line pt-1">
+            <Toggle
+              label="Tampilkan laga yang tidak tersedia di paket gratis"
+              checked={showLocked}
+              onChange={setShowLocked}
+            />
+          </div>
+        </>
+      )}
     </div>
   );
 }
