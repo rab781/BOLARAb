@@ -32,7 +32,18 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="id" className={`${inter.variable} ${barlowCondensed.variable} h-full antialiased`}>
+    // theme.js bisa menambah data-theme sebelum hydrate; React harus membiarkannya.
+    <html
+      lang="id"
+      className={`${inter.variable} ${barlowCondensed.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Harus memblokir: tema dipasang sebelum halaman digambar. File terpisah karena
+            dangerouslySetInnerHTML dilarang (security-policies.md §5). */}
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        <script src="/theme.js" />
+      </head>
       <body className="flex min-h-full flex-col">
         <Providers>
           <Header />

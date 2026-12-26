@@ -88,7 +88,7 @@ function TeamRow({ team, score, showScore, isFavorite = false }: TeamRowProps) {
     <div className="flex items-center gap-2.5">
       <span
         aria-hidden="true"
-        className="h-5 w-1 shrink-0 rounded-full bg-line"
+        className="h-5 w-1 shrink-0 rounded-full bg-line light:ring-1 light:ring-line"
         // Warna tim dari API (sudah divalidasi hex oleh safeColor di mapper).
         style={team.color ? { backgroundColor: team.color } : undefined}
       />

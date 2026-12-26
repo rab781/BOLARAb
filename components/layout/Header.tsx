@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { NavLinks } from "@/components/layout/NavLinks";
+import { ThemeToggle } from "@/components/layout/ThemeToggle";
 
 export function Header() {
   return (
@@ -13,9 +14,12 @@ export function Header() {
         >
           BOLARAb
         </Link>
-        <nav aria-label="Navigasi utama" className="relative hidden sm:block">
-          <NavLinks variant="top" />
-        </nav>
+        <div className="flex items-center gap-1">
+          <nav aria-label="Navigasi utama" className="relative hidden sm:block">
+            <NavLinks variant="top" />
+          </nav>
+          <ThemeToggle />
+        </div>
       </div>
     </header>
   );
