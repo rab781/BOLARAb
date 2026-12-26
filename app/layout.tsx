@@ -3,6 +3,7 @@ import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, Inter } from "next/font/google";
 
+import { SITE_DESCRIPTION, SITE_NAME, THEME_COLOR } from "@/lib/site";
 import { BottomNav } from "@/components/layout/BottomNav";
 import { Header } from "@/components/layout/Header";
 
@@ -18,12 +19,14 @@ const barlowCondensed = Barlow_Condensed({
 });
 
 export const metadata: Metadata = {
-  title: { default: "BOLARAb", template: "%s · BOLARAb" },
-  description: "Nonton streaming sepak bola: laga live, jadwal, dan hasil.",
+  title: { default: SITE_NAME, template: `%s · ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
+  // iOS: buka layar penuh dari layar utama, dengan bilah status gelap di atas halaman.
+  appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: "black" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0f14",
+  themeColor: THEME_COLOR,
   viewportFit: "cover",
 };
 
