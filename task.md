@@ -152,7 +152,8 @@ Format: `- [ ]` belum · `- [x]` selesai. Setiap task punya kriteria selesai (�
 
 ## Fase 5 — Polish
 
-- [ ] **T5.1** PWA: `manifest.webmanifest`, ikon 192/512, theme color.
+- [x] **T5.1** PWA: `manifest.webmanifest`, ikon 192/512, theme color.
+  - Ikon dibuat dari `app/icon.svg` dengan `npm run icons`. Tanpa service worker: data dan stream live tidak berguna saat offline.
 - [ ] **T5.2** Toggle tema terang/gelap.
 - [ ] **T5.3** Lighthouse: performa & aksesibilitas ≥ 90 (kontras, label tombol ikon, fokus keyboard).
 - [ ] **T5.4** Halaman "Tentang": sumber data, batasan paket Free, disclaimer.
