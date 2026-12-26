@@ -17,7 +17,7 @@ describe("ok()", () => {
   it("membungkus data dengan meta dan header cache CDN", async () => {
     const res = ok([1], meta, { ttlSeconds: 300 });
     expect(res.status).toBe(200);
-    // Browser tidak boleh melihat stale-while-revalidate: preload jadi diminta dua kali.
+    // Browser tidak boleh melihat stale-while-revalidate: polling jadi menerima salinan basi.
     expect(res.headers.get("Cache-Control")).toBe("public, max-age=0");
     expect(res.headers.get("CDN-Cache-Control")).toBe(
       "public, s-maxage=300, stale-while-revalidate=30",

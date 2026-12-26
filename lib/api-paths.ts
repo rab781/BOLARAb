@@ -1,6 +1,6 @@
-// Alamat /api/* yang dipakai hooks dan header preload (lib/preload-headers.ts). Harus sama persis:
-// preload yang berbeda alamat berarti data diunduh dua kali.
-import type { MatchListStatus } from "./types";
+// Alamat /api/* yang dipakai hooks. public/early-data.js memakai alamat yang sama; bila berbeda,
+// data diunduh dua kali (dijaga lib/early-data.test.ts).
+import type { MatchListStatus } from "@/lib/types";
 
 export function matchesPath(status: MatchListStatus, date?: string): string {
   const params = new URLSearchParams({ status });

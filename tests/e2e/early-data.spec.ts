@@ -7,7 +7,7 @@ for (const [path, api] of [
   ["/jadwal", "/api/matches?status=upcoming"],
   [`/match/${LIVE_ID}`, `/api/match/${LIVE_ID}`],
 ] as const) {
-  test(`data ${path.replace(LIVE_ID, "[id]")} di-preload dan hanya diminta sekali`, async ({
+  test(`data ${path.replace(LIVE_ID, "[id]")} diminta lebih awal dan hanya sekali`, async ({
     page,
   }) => {
     const requested: string[] = [];
@@ -15,13 +15,14 @@ for (const [path, api] of [
       const url = new URL(request.url());
       if (url.pathname.startsWith("/api/")) requested.push(url.pathname + url.search);
     });
-    const response = await page.goto(path);
-    expect(response!.headers().link).toContain(`<${api}>; rel=preload`);
+    await page.goto(path);
     // Bukan "Memuat Stream …": embed fixtures tidak pernah selesai dimuat di jaringan tertentu.
     await expect(page.getByRole("status").filter({ hasText: /Memuat (daftar )?laga/ })).toHaveCount(
       0,
     );
     await page.waitForLoadState("networkidle");
     expect(requested.filter((url) => url === api)).toHaveLength(1);
+    // Kosong = permintaan awal dari public/early-data.js dipakai oleh aplikasi.
+    expect(await page.evaluate(() => window.__bolarabEarlyData)).toEqual({});
   });
 }

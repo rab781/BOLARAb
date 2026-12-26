@@ -49,7 +49,7 @@ export function ok<T>(data: T, meta: ResponseMeta, options: OkOptions = {}) {
   const ttl = options.ttlSeconds;
   const seconds = ttl !== undefined && Number.isFinite(ttl) ? Math.floor(ttl) : 0;
   // Aturan CDN di header sendiri: browser ikut mematuhi stale-while-revalidate di Cache-Control,
-  // sehingga data preload diminta dua kali dan polling bisa menerima salinan basi.
+  // sehingga polling bisa menerima salinan basi.
   const headers: Record<string, string> =
     seconds > 0
       ? {
