@@ -34,7 +34,8 @@ export async function fetchApi<T>(
 ): Promise<ApiResult<T>> {
   let response: Response;
   try {
-    response = await fetch(path, { signal, headers: { Accept: "application/json", ...headers } });
+    // Tanpa header tambahan bawaan: WebKit hanya memakai ulang data preload bila header-nya sama.
+    response = await fetch(path, { signal, headers });
   } catch (error) {
     if (error instanceof DOMException && error.name === "AbortError") throw error;
     throw new ApiError("NETWORK_ERROR", 0, NETWORK_MESSAGE);

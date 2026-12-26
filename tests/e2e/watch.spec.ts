@@ -24,6 +24,8 @@ test("iframe tampil dan ganti sumber mengubah src", async ({ page }) => {
 });
 
 test("laga tanpa sumber menampilkan countdown", async ({ page }) => {
+  // Kick-off di fixtures selalu 20:00 UTC hari ini; tanpa jam tetap, tes gagal setelah lewat.
+  await page.clock.setFixedTime(`${new Date().toISOString().slice(0, 10)}T19:00:00Z`);
   await page.goto(`/match/${UPCOMING_ID}`);
   await expect(page.getByText("Kick-off dalam")).toBeVisible();
   await expect(page.locator("iframe")).toHaveCount(0);

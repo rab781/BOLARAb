@@ -17,7 +17,10 @@ for (const [path, api] of [
     });
     const response = await page.goto(path);
     expect(response!.headers().link).toContain(`<${api}>; rel=preload`);
-    await expect(page.getByRole("status").filter({ hasText: "Memuat" })).toHaveCount(0);
+    // Bukan "Memuat Stream …": embed fixtures tidak pernah selesai dimuat di jaringan tertentu.
+    await expect(page.getByRole("status").filter({ hasText: /Memuat (daftar )?laga/ })).toHaveCount(
+      0,
+    );
     await page.waitForLoadState("networkidle");
     expect(requested.filter((url) => url === api)).toHaveLength(1);
   });
